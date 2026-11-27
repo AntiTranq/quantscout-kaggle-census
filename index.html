@@ -7,195 +7,101 @@
   
   <meta name="description" content="QuantScout Global Kaggle Talent Census (N = 2,804, Sep 30, 2026). Interactive 3D globe, sourcing funnel, and country comparison.">
   <meta property="og:title" content="QuantScout · Kaggle Talent Census 2026 (N = 2,804)">
-  <meta property="og:description" content="Explore all 2,804 Kaggle Competition Masters & Grandmasters on an interactive 3D globe, inspect the 2,804 → 601 funnel, and compare countries.">
+  <meta property="og:description" content="2,804 Kaggle Competition Masters & Grandmasters. Only 601 active on LinkedIn. Explore the interactive 3D globe and sourcing funnel.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
 
   :root {
-    --bg: #050506;
-    --rail-bg: rgba(5, 5, 6, 0.72);
-    --surface: #0A0A0C;
-    --surface-hover: rgba(242, 240, 234, 0.05);
+    --bg: #0B0B0C;
+    --rail: rgba(14, 14, 15, 0.88);
+    --surface: #131315;
+    --hover: rgba(242, 240, 234, 0.045);
     --ink: #F2F0EA;
-    --ink-2: #B8B6AF;
-    --muted: #6F6E6A;
-    --line: rgba(242, 240, 234, 0.13);
-    --line-strong: rgba(242, 240, 234, 0.28);
+    --ink-2: #A6A49E;
+    --muted: #686762;
+    --line: rgba(242, 240, 234, 0.11);
+    --line-2: rgba(242, 240, 234, 0.24);
     --accent: #F2A51A;
-    --accent-dim: rgba(242, 165, 26, 0.12);
     --blue: #5B8DEF;
     --green: #17A36B;
     --ease: cubic-bezier(0.19, 1, 0.22, 1);
   }
   [data-theme="paper"] {
-    --bg: #F2ECE0;
-    --rail-bg: rgba(242, 236, 224, 0.80);
-    --surface: #ECE5D7;
-    --surface-hover: rgba(16, 56, 47, 0.055);
-    --ink: #102B24;
-    --ink-2: #35524A;
-    --muted: #647B73;
-    --line: rgba(16, 43, 36, 0.16);
-    --line-strong: rgba(16, 43, 36, 0.34);
-    --accent: #B56213;
-    --accent-dim: rgba(181, 98, 19, 0.11);
+    --bg: #F1ECE1;
+    --rail: rgba(241, 236, 225, 0.90);
+    --surface: #E8E1D3;
+    --hover: rgba(18, 22, 20, 0.05);
+    --ink: #141716;
+    --ink-2: #4A4D4B;
+    --muted: #787A76;
+    --line: rgba(20, 23, 22, 0.13);
+    --line-2: rgba(20, 23, 22, 0.28);
+    --accent: #B86314;
     --blue: #1F579C;
     --green: #127852;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: var(--accent); color: #050506; }
+  ::selection { background: var(--accent); color: #0B0B0C; }
+
   body {
-    font-family: "Archivo", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--ink);
-    line-height: 1.42;
+    line-height: 1.38;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   .mono {
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-feature-settings: "zero" 1;
     font-variant-numeric: tabular-nums;
-  }
-  .editorial {
-    font-family: "Instrument Serif", "Newsreader", Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.02em;
   }
   button, input, select { font-family: inherit; border-radius: 0; }
   button, select { cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 1px solid var(--accent); outline-offset: 2px;
-  }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
-  @keyframes owlBlink {
-    0%, 93%, 100% { transform: scaleY(1); }
-    96% { transform: scaleY(0.06); }
-  }
+  @keyframes owlBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.06); } }
   .owl-eye { transform-origin: 70px 35.3px; animation: owlBlink 6.8s ease-in-out infinite; }
-  @keyframes revealUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .anim-in { animation: revealUp 700ms var(--ease) both; }
-  .anim-d1 { animation-delay: 80ms; }
-  .anim-d2 { animation-delay: 160ms; }
+  @keyframes revealUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .anim-in { animation: revealUp 720ms var(--ease) both; }
   @keyframes drawLine { from { stroke-dashoffset: 620; } to { stroke-dashoffset: 0; } }
-  .line-draw { stroke-dasharray: 620; animation: drawLine 760ms var(--ease) forwards; }
-  @media (prefers-reduced-motion: reduce) {
-    .owl-eye, .anim-in, .line-draw { animation: none !important; }
-  }
+  .line-draw { stroke-dasharray: 620; animation: drawLine 720ms var(--ease) forwards; }
+  @media (prefers-reduced-motion: reduce) { .owl-eye, .anim-in, .line-draw { animation: none !important; } }
 
-  /* Architectural corner crosshair marks (+) */
-  .xhair { position: relative; }
-  .xhair::before, .xhair::after {
-    content: "+";
-    position: absolute;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px; line-height: 1;
-    color: var(--muted);
-    pointer-events: none;
-    z-index: 4;
-  }
-
-  /* ===================== TOP ARCHITECTURAL HEADER BAR ===================== */
+  /* ===================== ULTRA-CLEAN 1-ROW HEADER ===================== */
   .topbar {
     position: relative;
     z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 13px 22px;
+    padding: 16px 26px;
     border-bottom: 1px solid var(--line);
-    background: var(--rail-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
   .brand { display: flex; align-items: center; gap: 11px; }
   .owl-mark { width: 22px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .owl-mark svg { height: 24px; width: auto; display: block; }
-  .brand-word {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--ink);
-  }
-  .brand-sep { color: var(--muted); font-size: 11px; }
-  .brand-meta { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .owl-mark svg { height: 23px; width: auto; display: block; }
+  .brand-word { font-size: 13.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
 
-  .top-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .t-group { display: inline-flex; align-items: center; gap: 2px; }
-  .t-btn {
-    border: none; background: transparent;
-    color: var(--muted);
-    font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-    padding: 4px 7px;
-    position: relative;
-    transition: color 220ms var(--ease);
-  }
-  .t-btn:hover { color: var(--ink); }
-  .t-btn.on { color: var(--ink); }
-  .t-btn.on::after {
-    content: ""; position: absolute; left: 7px; right: 7px; bottom: 0;
-    height: 1.5px; background: var(--accent);
-  }
-  .t-bracket {
+  .top-right { display: flex; align-items: center; gap: 18px; }
+  .t-link {
     border: none; background: transparent; color: var(--muted);
-    font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase;
-    padding: 4px 4px; transition: color 200ms var(--ease);
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 0; position: relative; transition: color 200ms var(--ease);
   }
-  .t-bracket:hover { color: var(--ink); }
-  .t-bracket.on { color: var(--accent); }
-  .v-div { width: 1px; height: 13px; background: var(--line); }
+  .t-link:hover { color: var(--ink); }
+  .t-link.on { color: var(--ink); }
+  .t-link.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--accent); }
 
-  /* ===================== INDEXED SCENARIO STRIP (NO PILLS!) ===================== */
-  .scenario-bar {
-    position: relative;
-    z-index: 9;
-    display: flex;
-    align-items: stretch;
-    overflow-x: auto;
-    border-bottom: 1px solid var(--line);
-    background: var(--rail-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    scrollbar-width: none;
-  }
-  .scenario-bar::-webkit-scrollbar { display: none; }
-  .sc-btn {
-    flex: 1 0 auto;
-    border: none;
-    border-right: 1px solid var(--line);
-    background: transparent;
-    color: var(--muted);
-    padding: 10px 16px;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    text-align: left;
-    position: relative;
-    transition: background 240ms var(--ease), color 240ms var(--ease);
-  }
-  .sc-btn:last-child { border-right: none; }
-  .sc-btn:hover { background: var(--surface-hover); color: var(--ink); }
-  .sc-btn.on { color: var(--ink); background: var(--accent-dim); }
-  .sc-btn.on::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0;
-    height: 2px; background: var(--accent);
-  }
-  .sc-left { display: flex; align-items: baseline; gap: 8px; }
-  .sc-idx { font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; }
-  .sc-btn.on .sc-idx { color: var(--accent); }
-  .sc-name { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
-  .sc-num { font-size: 11px; color: var(--ink-2); }
-  .sc-btn.on .sc-num { color: var(--accent); font-weight: 600; }
-
-  /* ===================== HERO: FULL-BLEED GLOBE + ARCHITECTURAL RIGHT RAIL ===================== */
-  .hero-stage {
+  /* ===================== HERO: GIANT GLOBE + SHIFT5 RIGHT COLUMN ===================== */
+  .hero {
     position: relative;
     width: 100%;
-    height: 620px;
+    height: 640px;
     overflow: hidden;
     border-bottom: 1px solid var(--line);
   }
@@ -209,221 +115,202 @@
   .globe-bg:active { cursor: grabbing; }
   #globe-canvas { width: 100%; height: 100%; display: block; }
 
-  /* Subtle editorial headline anchored cleanly bottom-left over open space */
-  .hero-title-block {
+  /* Bold NON-Sans-style display headline floating over open space (upper-left) */
+  .hero-copy {
     position: absolute;
-    left: 24px;
-    top: 22px;
+    top: 32px; left: 26px;
     z-index: 3;
     pointer-events: none;
-    max-width: 340px;
-  }
-  .hero-kicker {
-    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-2); margin-bottom: 6px;
-    text-shadow: 0 2px 14px var(--bg);
+    max-width: 440px;
   }
   .hero-h1 {
-    font-size: clamp(28px, 3.1vw, 40px);
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
     line-height: 0.98;
     color: var(--ink);
-    text-shadow: 0 4px 24px var(--bg);
+    text-shadow: 0 4px 28px var(--bg);
   }
-  .hero-h1 em { font-style: italic; color: var(--accent); }
+  .hero-h1 span { color: var(--accent); }
+  .hero-sub {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--ink-2);
+    max-width: 340px;
+    text-shadow: 0 2px 16px var(--bg);
+  }
 
-  /* Right Architectural Rail — ZERO card boxes, ZERO blur bubbles, ONLY 1px hairline structure */
+  /* Quiet single-line preset switcher anchored bottom-left */
+  .preset-line {
+    position: absolute;
+    left: 26px; bottom: 20px;
+    z-index: 4;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    max-width: calc(100% - 370px);
+  }
+  .pl-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 4px 0; position: relative; transition: color 200ms var(--ease);
+    text-shadow: 0 2px 12px var(--bg);
+  }
+  .pl-btn:hover { color: var(--ink); }
+  .pl-btn.on { color: var(--ink); font-weight: 500; }
+  .pl-btn.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--accent); }
+
+  /* Right Column — directly inspired by Shift5's clean 'System Status' dark column */
   .rail {
     position: absolute;
     top: 0; right: 0; bottom: 0;
-    width: 340px;
+    width: 332px;
     z-index: 5;
     border-left: 1px solid var(--line);
-    background: var(--rail-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--rail);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
   }
 
-  /* Dossier header inside rail (pure typography, zero inner boxes!) */
-  .dos-top {
-    padding: 18px 20px 15px;
+  /* Top of rail: clean country/global summary (just name + 1 line of metrics, ZERO box clutter!) */
+  .rail-head {
+    padding: 26px 24px 20px;
     border-bottom: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 12px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .dos-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .dos-tag {
-    font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent);
-  }
-  .dos-clear {
-    border: none; background: transparent; color: var(--muted);
-    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 2px 0; transition: color 180ms;
-  }
-  .dos-clear:hover { color: var(--ink); }
-
-  .dos-hero-row {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  }
-  .dos-country {
-    font-size: 36px; line-height: 0.96; color: var(--ink);
+  .rh-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .rh-name {
+    font-size: 26px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; color: var(--ink);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .dos-big-num {
-    font-size: 32px; font-weight: 500; line-height: 1; color: var(--accent);
-    letter-spacing: -0.03em; flex-shrink: 0;
+  .rh-num {
+    font-size: 24px; font-weight: 500; letter-spacing: -0.03em; color: var(--accent); flex-shrink: 0;
   }
-
-  /* Hairline specification ledger (Shift5 style — NOT 4 rounded boxes!) */
-  .ledger {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    gap: 10px;
+  .rh-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--ink-2);
   }
-  .lg-cell { display: flex; flex-direction: column; gap: 2px; }
-  .lg-k { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .lg-v { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-
-  .spark-line {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border-top: 1px solid var(--line);
-    padding-top: 9px;
-    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  .rh-clear {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0; transition: color 180ms;
   }
-  .spark-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
-  .sb-col { width: 6px; background: var(--ink-2); transition: height 360ms var(--ease), background 200ms; }
-  .sb-col:last-child { background: var(--accent); }
+  .rh-clear:hover { color: var(--accent); }
 
-  /* Flat architectural search & sort bar */
-  .rail-tools {
+  /* Subtle search line */
+  .rail-search {
+    padding: 0 24px;
     border-bottom: 1px solid var(--line);
-    display: flex; flex-direction: column;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .search-wrap {
-    display: flex; align-items: center;
-    border-bottom: 1px solid var(--line);
-    padding: 0 20px;
-  }
-  .search-prefix { font-size: 10px; color: var(--muted); margin-right: 8px; }
   .search-in {
     width: 100%; border: none; background: transparent;
-    color: var(--ink); font-size: 11.5px; letter-spacing: 0.02em;
-    padding: 10px 0; outline: none;
+    color: var(--ink); font-size: 11.5px; padding: 11px 0; outline: none;
   }
-  .search-in::placeholder { color: var(--muted); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; }
-  .sort-strip {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 7px 20px;
-    font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
-  }
-  .sort-btns { display: inline-flex; gap: 10px; }
-  .sp-btn {
-    border: none; background: transparent; color: var(--muted);
-    font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase;
-    padding: 2px 0; position: relative; transition: color 180ms;
-  }
-  .sp-btn:hover { color: var(--ink); }
-  .sp-btn.on { color: var(--accent); font-weight: 600; }
+  .search-in::placeholder { color: var(--muted); text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.08em; }
+  .rail-count { font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-  /* Sharp indexed country list */
+  /* Shift5 'System Status' style indexed list: 01. JAPAN   296 • */
   .c-list {
     flex: 1;
     overflow-y: auto;
+    padding: 10px 0;
     display: flex; flex-direction: column;
   }
-  .c-list::-webkit-scrollbar { width: 3px; }
-  .c-list::-webkit-scrollbar-thumb { background: var(--line-strong); }
+  .c-list::-webkit-scrollbar { width: 2px; }
+  .c-list::-webkit-scrollbar-thumb { background: var(--line-2); }
 
   .c-item {
-    border: none;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
+    border: none; background: transparent; color: var(--ink-2);
     width: 100%;
-    padding: 9px 20px;
+    padding: 8px 24px;
     display: grid;
-    grid-template-columns: 24px 1fr auto;
+    grid-template-columns: 30px 1fr auto 12px;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-align: left;
-    position: relative;
-    transition: background 180ms var(--ease);
+    transition: background 160ms var(--ease), color 160ms var(--ease);
   }
-  .c-item:hover { background: var(--surface-hover); }
-  .c-item.sel { background: var(--accent-dim); }
-  .c-item.sel::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
-    width: 2.5px; background: var(--accent);
-  }
-  .ci-idx { font-size: 10px; color: var(--muted); }
+  .c-item:hover { background: var(--hover); color: var(--ink); }
+  .c-item.sel { color: var(--ink); background: var(--hover); }
+  .ci-idx { font-size: 11px; color: var(--muted); }
   .c-item.sel .ci-idx { color: var(--accent); }
-  .ci-mid { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .ci-name { font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ci-rule { height: 2px; width: 100%; background: var(--line); display: flex; }
-  .ci-gm { height: 100%; background: var(--accent); transition: width 320ms var(--ease); }
-  .ci-m { height: 100%; background: var(--ink-2); opacity: 0.45; transition: width 320ms var(--ease); }
-  .ci-right { text-align: right; }
-  .ci-tot { font-size: 12px; font-weight: 600; color: var(--ink); display: block; line-height: 1.1; }
-  .ci-meta { font-size: 9.5px; color: var(--muted); }
+  .ci-name {
+    font-size: 11.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .c-item.sel .ci-name { font-weight: 600; color: var(--ink); }
+  .ci-tot { font-size: 11.5px; color: var(--ink-2); text-align: right; }
+  .c-item.sel .ci-tot { color: var(--accent); font-weight: 600; }
+  .ci-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--line-2); justify-self: end;
+    transition: background 180ms, transform 180ms;
+  }
+  .c-item:hover .ci-dot { background: var(--ink); }
+  .c-item.sel .ci-dot { background: var(--accent); transform: scale(1.45); }
 
-  /* ===================== SECTION 2: MODULAR HAIRLINE WORKBENCH ===================== */
-  .wb-section {
-    position: relative;
-    width: 100%;
-    background: var(--bg);
-  }
+  /* ===================== SECTION 2: CLEAN WORKBENCH (ZERO DUPLICATE KPIS) ===================== */
+  .wb { width: 100%; }
   .wb-nav {
-    display: flex; justify-content: space-between; align-items: stretch;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 26px;
     border-bottom: 1px solid var(--line);
-    flex-wrap: wrap;
+    flex-wrap: wrap; gap: 10px;
   }
-  .wb-tabs { display: flex; }
+  .wb-tabs { display: flex; gap: 26px; }
   .wb-tab {
-    border: none; border-right: 1px solid var(--line);
-    background: transparent; color: var(--muted);
-    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 13px 22px; position: relative;
-    transition: color 220ms var(--ease), background 220ms var(--ease);
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 15px 0; position: relative; transition: color 200ms var(--ease);
   }
-  .wb-tab:hover { color: var(--ink); background: var(--surface-hover); }
+  .wb-tab:hover { color: var(--ink); }
   .wb-tab.active { color: var(--ink); }
-  .wb-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
-    height: 2px; background: var(--accent);
-  }
-  .wb-stamp {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 22px;
-    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
-  }
-  .wb-stamp b { color: var(--green); font-weight: 600; }
+  .wb-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--accent); }
+  .wb-source { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
   .pane { display: none; }
   .pane.active { display: block; }
 
-  /* Architectural 4-column control strip (hairline dividers, sharp square sliders) */
-  .ctrl-grid {
+  /* Tab 1: Funnel Left + Controls Right (2 airy columns, no 4-box clutter) */
+  .split-2 {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1.15fr 0.85fr;
     border-bottom: 1px solid var(--line);
   }
-  .ctrl-cell {
-    padding: 16px 22px;
+  .col-l {
+    padding: 32px 26px;
     border-right: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 10px;
-    min-width: 0;
+    display: flex; flex-direction: column; gap: 22px;
   }
-  .ctrl-cell:last-child { border-right: none; }
-  .c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .c-lbl { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .c-val { font-size: 11.5px; font-weight: 600; color: var(--accent); }
+  .col-r {
+    padding: 32px 26px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
 
-  .seg-flat { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sec-h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; color: var(--ink); }
+  .sec-h2 em { font-style: normal; color: var(--accent); }
+  .sec-p { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+
+  .funnel { display: flex; flex-direction: column; gap: 13px; }
+  .f-row { display: grid; grid-template-columns: 156px 1fr 64px; align-items: center; gap: 14px; }
+  .f-lbl { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .f-track { height: 5px; background: var(--line); }
+  .f-bar { height: 100%; background: var(--ink-2); opacity: 0.42; transition: width 460ms var(--ease); }
+  .f-bar.hi { background: var(--accent); opacity: 1; }
+  .f-bar.ok { background: var(--green); opacity: 1; }
+  .f-num { text-align: right; font-size: 12px; font-weight: 500; color: var(--ink); }
+
+  .caveat { font-size: 11.5px; color: var(--muted); line-height: 1.52; padding-top: 8px; border-top: 1px solid var(--line); }
+
+  /* Right column: 4 clean controls in a 2x2 grid */
+  .ctrl-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 26px; }
+  .ctrl { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .c-lbl { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .c-val { font-size: 11.5px; font-weight: 500; color: var(--accent); }
+  .seg-flat { display: flex; gap: 12px; flex-wrap: wrap; }
   .sf-btn {
     border: none; background: transparent; color: var(--muted);
     font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
@@ -431,75 +318,31 @@
   }
   .sf-btn:hover { color: var(--ink); }
   .sf-btn.on { color: var(--ink); font-weight: 600; }
-  .sf-btn.on::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-    height: 1.5px; background: var(--accent);
-  }
+  .sf-btn.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--accent); }
 
-  /* Technical rectangular range slider (Shift5 aesthetic) */
   input[type="range"] {
     -webkit-appearance: none; appearance: none;
-    width: 100%; height: 2px; background: var(--line-strong);
-    outline: none; cursor: pointer; margin: 7px 0 4px;
+    width: 100%; height: 2px; background: var(--line-2); outline: none; cursor: pointer; margin: 6px 0 3px;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none;
-    width: 8px; height: 16px; border-radius: 1px;
-    background: var(--accent); border: none; cursor: pointer;
+    width: 8px; height: 15px; background: var(--accent); border: none; cursor: pointer;
     transition: transform 140ms var(--ease);
   }
-  input[type="range"]::-webkit-slider-thumb:hover { transform: scaleY(1.2); }
-  .ticks { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.04em; color: var(--muted); }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scaleY(1.22); }
+  .ticks { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); }
 
-  /* Funnel & Methodology split */
-  .funnel-split {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    border-bottom: 1px solid var(--line);
-  }
-  .fs-l {
-    padding: 24px 22px;
-    border-right: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 18px;
-  }
-  .fs-r {
-    padding: 24px 22px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-  }
-  .ed-verdict { font-size: 28px; line-height: 1.08; color: var(--ink); }
-  .ed-verdict em { font-style: italic; color: var(--accent); }
-  .ed-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; max-width: 520px; }
-
-  .funnel { display: flex; flex-direction: column; gap: 11px; }
-  .f-row { display: grid; grid-template-columns: 152px 1fr 68px; align-items: center; gap: 12px; }
-  .f-lbl { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .f-track { height: 6px; background: var(--line); position: relative; }
-  .f-bar { height: 100%; background: var(--ink-2); opacity: 0.45; transition: width 460ms var(--ease); }
-  .f-bar.hi { background: var(--accent); opacity: 1; }
-  .f-bar.ok { background: var(--green); opacity: 1; }
-  .f-num { text-align: right; font-size: 11.5px; font-weight: 600; color: var(--ink); }
-
-  .stat-col {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-bottom: 1px solid var(--line); padding-bottom: 16px; gap: 12px;
-  }
-  .sc-v { font-size: 24px; font-weight: 500; line-height: 1.1; color: var(--ink); }
-  .sc-v.acc { color: var(--accent); }
-  .sc-k { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-  .caveat { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
-  .caveat b { color: var(--ink-2); font-weight: 500; }
-
-  /* Compare 2 Countries architectural layout */
+  /* Compare Tab */
   .cmp-bar {
     display: flex; justify-content: space-between; align-items: center;
     gap: 12px; flex-wrap: wrap;
-    padding: 14px 22px; border-bottom: 1px solid var(--line);
+    padding: 16px 26px; border-bottom: 1px solid var(--line);
   }
-  .cmp-pair { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cmp-pair { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .csel {
     appearance: none; background: transparent; color: var(--ink);
-    border: none; border-bottom: 1.5px solid var(--line-strong);
-    font-size: 13px; font-weight: 600; padding: 5px 24px 5px 0; min-width: 158px;
+    border: none; border-bottom: 1.5px solid var(--line-2);
+    font-size: 13.5px; font-weight: 500; padding: 5px 22px 5px 0; min-width: 160px;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
     background-position: calc(100% - 8px) 50%, calc(100% - 3px) 50%;
     background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
@@ -510,83 +353,72 @@
   .swap-btn {
     border: 1px solid var(--line); background: transparent; color: var(--muted);
     width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-    transition: border-color 180ms, color 180ms;
   }
   .swap-btn:hover { border-color: var(--accent); color: var(--ink); }
-  .fly-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .fly-row { display: flex; gap: 16px; flex-wrap: wrap; }
   .fly-btn {
     border: none; background: transparent; color: var(--muted);
-    font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 4px 0; border-bottom: 1px solid transparent; transition: all 180ms;
+    font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 0;
   }
-  .fly-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-  .cmp-split { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-  .cmp-l { padding: 24px 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
-  .cmp-r { padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .fly-btn:hover { color: var(--accent); }
 
   .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .tbl th { text-align: right; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 0 10px 10px; color: var(--muted); font-weight: 500; }
+  .tbl th { text-align: right; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0 10px 10px; color: var(--muted); font-weight: 500; }
   .tbl th:first-child { text-align: left; padding-left: 0; }
   .tbl th.ca { color: var(--accent); }
   .tbl th.cb { color: var(--blue); }
   .tbl td { padding: 10px 0 10px 10px; border-top: 1px solid var(--line); text-align: right; color: var(--ink-2); }
-  .tbl td:first-child { text-align: left; padding-left: 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tbl td:first-child { text-align: left; padding-left: 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
   .tbl td.b { font-weight: 600; color: var(--ink); }
 
-  .act-svg { width: 100%; height: 180px; display: block; }
-  .leg-row { display: flex; gap: 18px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .act-svg { width: 100%; height: 184px; display: block; }
+  .leg-row { display: flex; gap: 18px; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   .sw-s { width: 16px; height: 2px; background: var(--accent); display: inline-block; vertical-align: middle; margin-right: 6px; }
   .sw-d { width: 16px; height: 0; border-top: 2px dashed var(--blue); display: inline-block; vertical-align: middle; margin-right: 6px; }
 
-  /* Architectural footer */
   .foot {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    padding: 13px 22px;
+    padding: 16px 26px;
     font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   }
 
-  /* Crisp sharp hover tooltip */
   .g-tip {
     position: fixed; z-index: 9999; pointer-events: none;
-    background: var(--bg); border: 1px solid var(--line-strong);
-    padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--ink); opacity: 0; transform: translateY(3px);
-    transition: opacity 110ms, transform 110ms;
+    background: var(--bg); border: 1px solid var(--line-2);
+    padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink); opacity: 0; transform: translateY(3px); transition: opacity 110ms, transform 110ms;
   }
   .g-tip.show { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 860px) {
-    .sc-btn { padding: 9px 10px; gap: 6px; }
-    .sc-name { font-size: 10px; }
-    .sc-num { font-size: 10px; }
-    .rail { width: 292px; }
-    .hero-title-block { max-width: 260px; }
-    .ctrl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ctrl-cell:nth-child(2) { border-right: none; }
-    .ctrl-cell:nth-child(1), .ctrl-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
-    .funnel-split, .cmp-split { grid-template-columns: 1fr; }
-    .fs-l, .cmp-l { border-right: none; border-bottom: 1px solid var(--line); }
+    .rail { width: 280px; }
+    .preset-line { max-width: calc(100% - 310px); gap: 12px; }
+    .split-2 { grid-template-columns: 1fr; }
+    .col-l { border-right: none; border-bottom: 1px solid var(--line); }
   }
   @media (max-width: 620px) {
-    .hero-stage { height: 790px; }
-    .hero-title-block { top: 14px; left: 16px; }
+    .topbar { padding: 14px 16px; }
+    .hero { height: 780px; }
+    .hero-copy { top: 20px; left: 16px; right: 16px; }
+    .preset-line { left: 16px; right: 16px; bottom: 392px; max-width: none; gap: 12px; }
     .rail {
       position: absolute; top: auto; left: 0; right: 0; bottom: 0;
-      width: 100%; height: 420px;
+      width: 100%; height: 376px;
       border-left: none; border-top: 1px solid var(--line);
     }
-    .topbar { padding: 11px 14px; }
-    .ctrl-grid { grid-template-columns: 1fr; }
-    .ctrl-cell { border-right: none; border-bottom: 1px solid var(--line); }
-    .ctrl-cell:last-child { border-bottom: none; }
-    .f-row { grid-template-columns: 140px 1fr 48px; }
+    .rail-head { padding: 16px; }
+    .rail-search { padding: 0 16px; }
+    .c-item { padding: 7px 16px; }
+    .wb-nav, .cmp-bar, .foot { padding-left: 16px; padding-right: 16px; }
+    .col-l, .col-r { padding: 22px 16px; }
+    .ctrl-2x2 { grid-template-columns: 1fr; gap: 18px; }
+    .f-row { grid-template-columns: 134px 1fr 48px; }
   }
 
 
   body { background: var(--bg); transition: background 240ms var(--ease), color 240ms var(--ease); }
   .shell { max-width: 1360px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .hero-stage { height: 670px; }
+  .hero { height: 676px; }
 
   </style>
 </head>
@@ -637,159 +469,126 @@
   </g>
 </svg></div>
       <span class="brand-word">QuantScout</span>
-      <span class="brand-sep mono">/</span>
-      <span class="brand-meta mono" id="t-sub">KAGGLE CENSUS · 2,804</span>
     </div>
-
-    <div class="top-actions mono">
-      <div class="t-group" role="group" aria-label="Coloring metric">
-        <button class="t-btn on" data-metric="pool" id="mm-pool">Pool</button>
-        <button class="t-btn" data-metric="gm" id="mm-gm">GM</button>
-        <button class="t-btn" data-metric="noli" id="mm-noli">Off-Radar</button>
-      </div>
-      <span class="v-div"></span>
-      <button class="t-bracket on" id="btn-spin">[ SPIN ]</button>
-      <span class="v-div"></span>
-      <div class="t-group">
-        <button class="t-btn" data-lang="ru">RU</button>
-        <button class="t-btn" data-lang="en">EN</button>
-      </div>
-      <span class="v-div"></span>
-      <button class="t-bracket" id="theme-btn">[ PAPER ]</button>
+    <div class="top-right mono">
+      <button class="t-link" data-lang="ru">RU</button>
+      <button class="t-link" data-lang="en">EN</button>
+      <button class="t-link" id="theme-btn">Paper</button>
     </div>
   </header>
 
-  <nav class="scenario-bar mono" aria-label="Preset filters">
-    <button class="sc-btn on" data-preset="act90"><span class="sc-left"><span class="sc-idx">01</span><span class="sc-name" id="pr-act90">Active ≤90d</span></span><span class="sc-num">1,314</span></button>
-    <button class="sc-btn" data-preset="post601"><span class="sc-left"><span class="sc-idx">02</span><span class="sc-name" id="pr-601">≤90d + LinkedIn</span></span><span class="sc-num">601</span></button>
-    <button class="sc-btn" data-preset="offradar"><span class="sc-left"><span class="sc-idx">03</span><span class="sc-name" id="pr-off">Off-Radar</span></span><span class="sc-num">713</span></button>
-    <button class="sc-btn" data-preset="gm"><span class="sc-left"><span class="sc-idx">04</span><span class="sc-name" id="pr-gm">Grandmasters</span></span><span class="sc-num">408</span></button>
-    <button class="sc-btn" data-preset="all"><span class="sc-left"><span class="sc-idx">05</span><span class="sc-name" id="pr-all">Full Pool</span></span><span class="sc-num">2,804</span></button>
-  </nav>
-
-  <section class="hero-stage" id="scene">
+  <section class="hero" id="scene">
     <div class="globe-bg" id="globe-bg">
       <canvas id="globe-canvas"></canvas>
     </div>
 
-    <div class="hero-title-block anim-in">
-      <div class="hero-kicker mono" id="t-kicker">09.30.2026 · GLOBAL SNAPSHOT</div>
-      <h1 class="hero-h1 editorial" id="t-h1">Where the <em>2,804</em> Kaggle Masters actually are</h1>
+    <div class="hero-copy anim-in">
+      <h1 class="hero-h1" id="t-h1">2,804 Kaggle Masters.<br><span>601</span> on LinkedIn.</h1>
+      <p class="hero-sub" id="t-sub">Live global snapshot of Kaggle Competition Masters &amp; Grandmasters · Sep 30, 2026.</p>
     </div>
 
-    <aside class="rail anim-in anim-d1">
-      <div class="dos-top">
-        <div class="dos-bar mono">
-          <span class="dos-tag" id="dos-kicker">// GLOBAL INDEX</span>
-          <button class="dos-clear" id="dos-reset" style="display:none">[ × GLOBAL ]</button>
-        </div>
+    <nav class="preset-line mono" aria-label="Quick slices">
+      <button class="pl-btn on" data-preset="act90" id="pr-act90">Active ≤90d</button>
+      <button class="pl-btn" data-preset="post601" id="pr-601">LinkedIn · 601</button>
+      <button class="pl-btn" data-preset="offradar" id="pr-off">Off-Radar · 713</button>
+      <button class="pl-btn" data-preset="gm" id="pr-gm">Grandmasters · 408</button>
+      <button class="pl-btn" data-preset="all" id="pr-all">All · 2,804</button>
+    </nav>
 
-        <div class="dos-hero-row">
-          <h2 class="dos-country editorial" id="dos-name">Global Pool</h2>
-          <span class="dos-big-num mono" id="d-tot">1,314</span>
+    <aside class="rail">
+      <div class="rail-head">
+        <div class="rh-row">
+          <h2 class="rh-name" id="dos-name">Global Pool</h2>
+          <span class="rh-num mono" id="d-tot">1,314</span>
         </div>
-
-        <div class="ledger mono">
-          <div class="lg-cell"><span class="lg-k">Grandmasters</span><span class="lg-v" id="d-gm">267</span></div>
-          <div class="lg-cell"><span class="lg-k" id="dl-act">Active ≤90d</span><span class="lg-v" id="d-act">46.9%</span></div>
-          <div class="lg-cell"><span class="lg-k" id="dl-noli">Off-Radar</span><span class="lg-v" id="d-noli">54.3%</span></div>
-        </div>
-
-        <div class="spark-line mono">
-          <span id="d-spark-lbl">7D→1Y · GOLD: <b style="color:var(--ink)">4,277</b></span>
-          <div class="spark-bars" id="d-spark"></div>
+        <div class="rh-meta mono">
+          <span id="d-summary">267 GM · 46.9% ≤90d · 54.3% no LI</span>
+          <button class="rh-clear" id="dos-reset" style="display:none">× All</button>
         </div>
       </div>
 
-      <div class="rail-tools">
-        <div class="search-wrap">
-          <span class="search-prefix mono">/</span>
-          <input class="search-in mono" id="c-search" type="search" placeholder="FILTER TERRITORY..." autocomplete="off"/>
-        </div>
-        <div class="sort-strip mono">
-          <span id="t-ccount">63 TERRITORIES</span>
-          <div class="sort-btns">
-            <button class="sp-btn on" data-sort="tot" id="so-tot">Pool</button>
-            <button class="sp-btn" data-sort="gm" id="so-gm">GM</button>
-            <button class="sp-btn" data-sort="noli" id="so-noli">No-LI%</button>
-          </div>
-        </div>
+      <div class="rail-search">
+        <input class="search-in mono" id="c-search" type="search" placeholder="Search country..." autocomplete="off"/>
+        <span class="rail-count mono" id="t-ccount">63</span>
       </div>
 
       <div class="c-list" id="c-list" role="listbox" aria-label="Countries"></div>
     </aside>
   </section>
 
-  <section class="wb-section anim-in anim-d2">
+  <section class="wb">
     <div class="wb-nav">
       <nav class="wb-tabs mono" role="tablist">
-        <button class="wb-tab active" role="tab" aria-selected="true" data-tab="funnel" id="t-wtab1">01 // Filters &amp; Funnel</button>
-        <button class="wb-tab" role="tab" aria-selected="false" data-tab="compare" id="t-wtab2">02 // Compare 2 Countries</button>
+        <button class="wb-tab active" role="tab" aria-selected="true" data-tab="funnel" id="t-wtab1">01. Funnel &amp; Filters</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-tab="compare" id="t-wtab2">02. Compare 2 Countries</button>
       </nav>
-      <div class="wb-stamp mono"><span>SOURCE: KAGGLE XLSX</span><span>·</span><b>N = 2,804 VERIFIED</b></div>
+      <span class="wb-source mono">N = 2,804 · 09.30.2026</span>
     </div>
 
-    <!-- TAB 1: FINE FILTERS + SOURCING FUNNEL -->
+    <!-- TAB 1 -->
     <div class="pane active" id="pane-funnel">
-      <div class="ctrl-grid">
-        <div class="ctrl-cell">
-          <div class="c-head"><span class="c-lbl mono" id="t-tier">Tier</span></div>
-          <div class="seg-flat mono" id="tier-pills">
-            <button class="sf-btn on" data-tier="all" id="tb-all">All</button>
-            <button class="sf-btn" data-tier="gm" id="tb-gm">GM · 408</button>
-            <button class="sf-btn" data-tier="m" id="tb-m">Masters</button>
-          </div>
-        </div>
-
-        <div class="ctrl-cell">
-          <div class="c-head">
-            <label class="c-lbl mono" for="sl-days" id="t-days">Activity Window</label>
-            <span class="c-val mono" id="v-days">≤ 90d</span>
-          </div>
-          <input type="range" id="sl-days" min="0" max="5" step="1" value="2"/>
-          <div class="ticks mono" id="day-ticks"><span>7d</span><span>30d</span><span>90d</span><span>180d</span><span>1y</span><span>All</span></div>
-        </div>
-
-        <div class="ctrl-cell">
-          <div class="c-head">
-            <label class="c-lbl mono" for="sl-gold" id="t-gold">Min Gold Medals</label>
-            <span class="c-val mono" id="v-gold">0+</span>
-          </div>
-          <input type="range" id="sl-gold" min="0" max="10" step="1" value="0"/>
-          <div class="ticks mono"><span>0</span><span>2</span><span>5</span><span>8</span><span>10+</span></div>
-        </div>
-
-        <div class="ctrl-cell">
-          <div class="c-head"><span class="c-lbl mono" id="t-li">LinkedIn</span></div>
-          <div class="seg-flat mono" id="li-pills">
-            <button class="sf-btn on" data-li="all" id="lb-all">All</button>
-            <button class="sf-btn" data-li="yes" id="lb-yes">Listed</button>
-            <button class="sf-btn" data-li="no" id="lb-no">Off-Radar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="funnel-split">
-        <div class="fs-l">
+      <div class="split-2">
+        <div class="col-l">
           <div>
-            <h3 class="ed-verdict editorial" id="ex-verdict"></h3>
-            <p class="ed-sub" id="ex-sub"></p>
+            <h3 class="sec-h2" id="ex-verdict"></h3>
+            <p class="sec-p" id="ex-sub"></p>
           </div>
           <div class="funnel" id="funnel"></div>
+          <p class="caveat" id="unk-caveat"></p>
         </div>
 
-        <div class="fs-r">
-          <div class="stat-col mono">
-            <div><div class="sc-v acc" id="fk-pool">1,314</div><div class="sc-k" id="fkl-pool">Matching</div></div>
-            <div><div class="sc-v" id="fk-noli">54.3%</div><div class="sc-k" id="fkl-noli">Off-Radar</div></div>
-            <div><div class="sc-v" id="fk-gold">4,277</div><div class="sc-k" id="fkl-gold">Gold Medals</div></div>
+        <div class="col-r">
+          <div class="ctrl-2x2">
+            <div class="ctrl">
+              <div class="c-head"><span class="c-lbl mono" id="t-tier">Tier</span></div>
+              <div class="seg-flat mono" id="tier-pills">
+                <button class="sf-btn on" data-tier="all" id="tb-all">All</button>
+                <button class="sf-btn" data-tier="gm">GM</button>
+                <button class="sf-btn" data-tier="m">Masters</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <div class="c-head"><span class="c-lbl mono" id="t-li">LinkedIn</span></div>
+              <div class="seg-flat mono" id="li-pills">
+                <button class="sf-btn on" data-li="all" id="lb-all">All</button>
+                <button class="sf-btn" data-li="yes" id="lb-yes">Listed</button>
+                <button class="sf-btn" data-li="no" id="lb-no">Off-Radar</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <div class="c-head">
+                <label class="c-lbl mono" for="sl-days" id="t-days">Activity</label>
+                <span class="c-val mono" id="v-days">≤ 90d</span>
+              </div>
+              <input type="range" id="sl-days" min="0" max="5" step="1" value="2"/>
+              <div class="ticks mono" id="day-ticks"><span>7d</span><span>30d</span><span>90d</span><span>180d</span><span>1y</span><span>All</span></div>
+            </div>
+
+            <div class="ctrl">
+              <div class="c-head">
+                <label class="c-lbl mono" for="sl-gold" id="t-gold">Min Gold</label>
+                <span class="c-val mono" id="v-gold">0+</span>
+              </div>
+              <input type="range" id="sl-gold" min="0" max="10" step="1" value="0"/>
+              <div class="ticks mono"><span>0</span><span>2</span><span>5</span><span>8</span><span>10+</span></div>
+            </div>
           </div>
-          <div class="caveat" id="unk-caveat"></div>
+
+          <div class="ctrl" style="padding-top:14px;border-top:1px solid var(--line)">
+            <div class="c-head"><span class="c-lbl mono" id="t-colormode">Globe Coloring</span></div>
+            <div class="seg-flat mono">
+              <button class="sf-btn on" data-metric="pool" id="mm-pool">Pool Size</button>
+              <button class="sf-btn" data-metric="gm">Grandmasters</button>
+              <button class="sf-btn" data-metric="noli" id="mm-noli">Off-Radar %</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: COMPARE 2 COUNTRIES (& CIS) -->
+    <!-- TAB 2 -->
     <div class="pane" id="pane-compare">
       <div class="cmp-bar">
         <div class="cmp-pair">
@@ -798,16 +597,16 @@
           <select class="csel b" id="sel-b" aria-label="Country B"></select>
         </div>
         <div class="fly-row mono">
-          <button class="fly-btn" id="fly-a">↗ Focus Globe: A</button>
-          <button class="fly-btn" id="fly-b">↗ Focus Globe: B</button>
+          <button class="fly-btn" id="fly-a">↗ Globe: A</button>
+          <button class="fly-btn" id="fly-b">↗ Globe: B</button>
         </div>
       </div>
 
-      <div class="cmp-split">
-        <div class="cmp-l">
+      <div class="split-2">
+        <div class="col-l">
           <div>
-            <h3 class="ed-verdict editorial" id="cmp-verdict"></h3>
-            <p class="ed-sub" id="cmp-sub"></p>
+            <h3 class="sec-h2" id="cmp-verdict"></h3>
+            <p class="sec-p" id="cmp-sub"></p>
           </div>
           <table class="tbl mono">
             <thead>
@@ -821,12 +620,12 @@
           </table>
         </div>
 
-        <div class="cmp-r">
+        <div class="col-r">
           <div>
             <div class="c-lbl mono" id="t-act-title">Activity Curve by Horizon</div>
-            <p class="ed-sub" id="t-act-sub" style="margin-top:4px">Share of profiles active on Kaggle within the last N days</p>
+            <p class="sec-p" id="t-act-sub" style="margin-top:4px">Share of profiles active on Kaggle within the last N days</p>
           </div>
-          <svg class="act-svg" id="act-svg" viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg class="act-svg" id="act-svg" viewBox="0 0 380 184" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="leg-row mono">
             <span><span class="sw-s"></span><b id="lg-ca">Japan</b></span>
             <span><span class="sw-d"></span><b id="lg-cb">United States</b></span>
@@ -837,8 +636,8 @@
     </div>
 
     <footer class="foot mono">
-      <span id="t-foot">ANONYMIZED KAGGLE COMPETITION MASTERS &amp; GRANDMASTERS SNAPSHOT · 09.30.2026 · ZERO PII</span>
-      <span>QUANTSCOUT // TALENT INTELLIGENCE</span>
+      <span id="t-foot">Anonymized Kaggle Competition Masters &amp; Grandmasters · 09.30.2026 · Zero PII</span>
+      <span>QuantScout</span>
     </footer>
   </section>
 </div>
@@ -881,14 +680,12 @@ const FULL_STATS = {};
 DATA.forEach(r => {
   const c = normC(COUNTRIES[r[1]]);
   if (c === "Unknown") return;
-  if (!FULL_STATS[c]) FULL_STATS[c] = { tot:0, gm:0, act90:0, noli:0, gold:0, h:[0,0,0,0,0] };
+  if (!FULL_STATS[c]) FULL_STATS[c] = { tot:0, gm:0, act90:0, noli:0, gold:0 };
   const s = FULL_STATS[c];
-  s.tot++;
-  if (r[0]===1) s.gm++;
+  s.tot++; if (r[0]===1) s.gm++;
   if (r[2]>=0 && r[2]<=90) s.act90++;
   if (r[6]===0) s.noli++;
   s.gold += r[3];
-  HORIZONS.forEach((d,i) => { if (r[2]>=0 && r[2]<=d) s.h[i]++; });
 });
 
 const CENTER_LL = {};
@@ -897,8 +694,7 @@ MICRO_HUBS.forEach(m => { CENTER_LL[m.k] = m.c; });
 
 const DEG = Math.PI / 180;
 function llTo3D(lon, lat) {
-  const la = lon * DEG, ph = lat * DEG;
-  const cp = Math.cos(ph);
+  const la = lon * DEG, ph = lat * DEG, cp = Math.cos(ph);
   return [cp * Math.sin(la), Math.sin(ph), cp * Math.cos(la)];
 }
 
@@ -921,33 +717,21 @@ for (let lon = -180; lon < 180; lon += 30) {
   GRAT_LINES.push(line);
 }
 
-// Shift5 / FromEarth signature kinetic text-scramble decode!
-const GLYPHS = "0123456789/·—";
+// Kinetic number decode (Shift5)
 const scrambleTimers = {};
-function scrambleText(el, finalText, isNumeric=false) {
+function scrambleNum(el, finalText) {
   if (!el) return;
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || el.dataset.lastVal === finalText) {
-    el.textContent = finalText;
-    el.dataset.lastVal = finalText;
-    return;
-  }
+  if (reduced || el.dataset.lastVal === finalText) { el.textContent = finalText; el.dataset.lastVal = finalText; return; }
   el.dataset.lastVal = finalText;
   if (scrambleTimers[el.id]) cancelAnimationFrame(scrambleTimers[el.id]);
-  const start = performance.now();
-  const dur = isNumeric ? 240 : 280;
-  const chars = isNumeric ? "0123456789" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const start = performance.now(), dur = 240, digits = "0123456789";
   function tick(now) {
-    const p = Math.min(1, (now - start) / dur);
-    const settled = Math.floor(p * finalText.length);
+    const p = Math.min(1, (now - start) / dur), settled = Math.floor(p * finalText.length);
     let out = "";
     for (let i = 0; i < finalText.length; i++) {
       const ch = finalText[i];
-      if (i < settled || ch === " " || ch === "," || ch === "." || ch === "%" || ch === "/" || ch === "·") {
-        out += ch;
-      } else {
-        out += chars[(Math.floor(now / 28) + i * 7) % chars.length];
-      }
+      out += (i < settled || !/[0-9]/.test(ch)) ? ch : digits[(Math.floor(now / 26) + i * 7) % 10];
     }
     el.textContent = out;
     if (p < 1) scrambleTimers[el.id] = requestAnimationFrame(tick);
@@ -957,7 +741,7 @@ function scrambleText(el, finalText, isNumeric=false) {
 }
 
 const autoRu = typeof navigator !== "undefined" && (navigator.language || "").toLowerCase().startsWith("ru");
-let W = 900, H = 640, DPR = 1, CX = 240, CY = 500, R = 420, GOAL_X = 260, GOAL_Y = 330;
+let W = 900, H = 640, DPR = 1, CX = 240, CY = 520, R = 440, GOAL_X = 260, GOAL_Y = 340;
 
 function targetForCountry(lon, lat) {
   const nx = Math.max(-0.45, Math.min(0.45, (GOAL_X - CX) / Math.max(100, R)));
@@ -971,7 +755,6 @@ let S = {
   wtab: "funnel",
   preset: "act90",
   metric: "pool",
-  sort: "tot",
   search: "",
   tier: "all",
   dayIdx: 2,
@@ -1021,7 +804,6 @@ function countrySlice(key) {
 }
 
 let CUR_BY_C = {}, CUR_POOL_GLOBAL = [], UNK_COUNT = 0, MAX_VAL = 1;
-
 function computeFiltered() {
   CUR_POOL_GLOBAL = filterPool(true);
   CUR_BY_C = {}; UNK_COUNT = 0;
@@ -1069,8 +851,7 @@ function applyPreset(name) {
 
 function angleDiff(target, current) { return ((target - current + 540) % 360) - 180; }
 function rotatePt(p, cosLon, sinLon, cosLat, sinLat) {
-  const x1 = p[0] * cosLon - p[2] * sinLon;
-  const z1 = p[0] * sinLon + p[2] * cosLon;
+  const x1 = p[0] * cosLon - p[2] * sinLon, z1 = p[0] * sinLon + p[2] * cosLon;
   return [x1, p[1] * cosLat - z1 * sinLat, p[1] * sinLat + z1 * cosLat];
 }
 
@@ -1081,8 +862,7 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
   let anyVis = false, anyHid = false;
   for (let i = 0; i < n; i++) {
     const rp = rotatePt(ring3D[i], cosLon, sinLon, cosLat, sinLat);
-    pts[i] = rp;
-    if (rp[2] >= 0) anyVis = true; else anyHid = true;
+    pts[i] = rp; if (rp[2] >= 0) anyVis = true; else anyHid = true;
   }
   if (!anyVis) return false;
   if (!anyHid) {
@@ -1092,8 +872,7 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
   }
   const out = [];
   for (let i = 0; i < n - 1; i++) {
-    const a = pts[i], b = pts[i+1];
-    const av = a[2] >= 0, bv = b[2] >= 0;
+    const a = pts[i], b = pts[i+1], av = a[2] >= 0, bv = b[2] >= 0;
     if (av) out.push([a[0], a[1], false]);
     if (av !== bv) {
       const t = a[2] / (a[2] - b[2]);
@@ -1124,21 +903,21 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
 function paletteColors() {
   if (S.theme === "paper") {
     return {
-      ocean1: "#ECE5D5", ocean2: "#DDD4C1",
-      grat: "rgba(16,43,36,0.085)", land: "#D3C9B4", stroke: "rgba(16,43,36,0.22)",
-      selFill: "#B56213", selStroke: "#102B24", hovStroke: "#102B24",
+      ocean1: "#EBE4D4", ocean2: "#DDD4C1",
+      grat: "rgba(20,23,22,0.075)", land: "#D2C8B3", stroke: "rgba(20,23,22,0.20)",
+      selFill: "#B86314", selStroke: "#141716", hovStroke: "#141716",
       amber: ["#E3D0AD","#D5B27A","#C79047","#BC7625","#A5550E"],
       green: ["#C7DDD2","#94C3AF","#5DA487","#298562","#106646"],
-      dot: "#B56213", dotGreen: "#127852", labelBg: "#F2ECE0", labelInk: "#102B24", vig: "rgba(16,43,36,0.12)"
+      dot: "#B86314", dotGreen: "#127852", labelBg: "#F1ECE1", labelInk: "#141716", vig: "rgba(20,23,22,0.12)"
     };
   }
   return {
-    ocean1: "#111215", ocean2: "#050506",
-    grat: "rgba(242,240,234,0.055)", land: "#17181C", stroke: "rgba(242,240,234,0.15)",
+    ocean1: "#141417", ocean2: "#0B0B0C",
+    grat: "rgba(242,240,234,0.05)", land: "#1C1C20", stroke: "rgba(242,240,234,0.14)",
     selFill: "#F2A51A", selStroke: "#F2F0EA", hovStroke: "#F2F0EA",
-    amber: ["#2E2312","#5B4013","#8F6014","#C48115","#F2A51A"],
+    amber: ["#302413","#5E4214","#926214","#C68215","#F2A51A"],
     green: ["#0F261E","#144231","#16684A","#168D60","#1FB87E"],
-    dot: "#F2A51A", dotGreen: "#1FB87E", labelBg: "#050506", labelInk: "#F2F0EA", vig: "rgba(5,5,6,0.72)"
+    dot: "#F2A51A", dotGreen: "#1FB87E", labelBg: "#0B0B0C", labelInk: "#F2F0EA", vig: "rgba(11,11,12,0.74)"
   };
 }
 
@@ -1168,13 +947,13 @@ function resizeCanvas() {
     R = W * 0.78; CX = W * 0.50; CY = H * 0.44;
     GOAL_X = W * 0.50; GOAL_Y = H * 0.25;
   } else {
-    const railW = W <= 860 ? 292 : 340;
+    const railW = W <= 860 ? 280 : 332;
     const freeW = Math.max(280, W - railW);
-    R = Math.max(H * 0.72, freeW * 0.76);
+    R = Math.max(H * 0.72, freeW * 0.75);
     CX = freeW * 0.36;
-    CY = H * 0.84;
+    CY = H * 0.85;
     GOAL_X = freeW * 0.52;
-    GOAL_Y = Math.max(210, H * 0.52);
+    GOAL_Y = Math.max(230, H * 0.54);
   }
   if (S.selCountry && CENTER_LL[S.selCountry]) {
     const [lon, lat] = CENTER_LL[S.selCountry];
@@ -1187,14 +966,12 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 function screenToLL(mx, my) {
-  const nx = (mx - CX) / R, ny = -(my - CY) / R;
-  const r2 = nx*nx + ny*ny;
+  const nx = (mx - CX) / R, ny = -(my - CY) / R, r2 = nx*nx + ny*ny;
   if (r2 > 1) return null;
   const nz = Math.sqrt(1 - r2);
   const cosLat = Math.cos(S.rotLat * DEG), sinLat = Math.sin(S.rotLat * DEG);
   const cosLon = Math.cos(S.rotLon * DEG), sinLon = Math.sin(S.rotLon * DEG);
-  const y1 = ny * cosLat + nz * sinLat;
-  const z1 = -ny * sinLat + nz * cosLat;
+  const y1 = ny * cosLat + nz * sinLat, z1 = -ny * sinLat + nz * cosLat;
   return [Math.atan2(nx * cosLon + z1 * sinLon, -nx * sinLon + z1 * cosLon) / DEG, Math.asin(Math.max(-1, Math.min(1, y1))) / DEG];
 }
 
@@ -1231,8 +1008,7 @@ function drawGlobe(now) {
   lastTs = now;
 
   if (S.animatingToTarget) {
-    const dLon = angleDiff(S.targetLon, S.rotLon);
-    const dLat = S.targetLat - S.rotLat;
+    const dLon = angleDiff(S.targetLon, S.rotLon), dLat = S.targetLat - S.rotLat;
     const ease = 1 - Math.exp(-5.4 * dt);
     S.rotLon += dLon * ease; S.rotLat += dLat * ease;
     if (Math.abs(dLon) < 0.08 && Math.abs(dLat) < 0.08) {
@@ -1245,7 +1021,7 @@ function drawGlobe(now) {
       const damp = Math.pow(0.92, dt * 60);
       S.velLon *= damp; S.velLat *= damp;
     } else if (S.autoSpin) {
-      S.rotLon += 6.5 * dt;
+      S.rotLon += 6.2 * dt;
     }
   }
   S.rotLon = ((S.rotLon + 540) % 360) - 180;
@@ -1255,8 +1031,7 @@ function drawGlobe(now) {
   ctx.scale(DPR, DPR);
   ctx.clearRect(0, 0, W, H);
 
-  // Seamless ocean sphere (ZERO yellow halo, ZERO outer stroke)
-  const ocean = ctx.createRadialGradient(CX - R * 0.25, CY - R * 0.35, R * 0.08, CX, CY, R);
+  const ocean = ctx.createRadialGradient(CX - R * 0.24, CY - R * 0.34, R * 0.08, CX, CY, R);
   ocean.addColorStop(0, pal.ocean1); ocean.addColorStop(1, pal.ocean2);
   ctx.fillStyle = ocean;
   ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
@@ -1267,7 +1042,6 @@ function drawGlobe(now) {
   const cosLon = Math.cos(S.rotLon * DEG), sinLon = Math.sin(S.rotLon * DEG);
   const cosLat = Math.cos(S.rotLat * DEG), sinLat = Math.sin(S.rotLat * DEG);
 
-  // Crisp 3D technical graticule
   ctx.strokeStyle = pal.grat; ctx.lineWidth = 0.75;
   ctx.beginPath();
   for (const line of GRAT_LINES) {
@@ -1310,92 +1084,56 @@ function drawGlobe(now) {
     if (drawn) {
       ctx.fillStyle = fillForCountry(selectedFeat.k, pal);
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = pal.selStroke;
-      ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = pal.selStroke; ctx.stroke();
     }
   }
 
-  // Sharp technical square nodes + Shift5 crosshair target reticle on selected country
   const pulsePhase = (now % 2400) / 2400;
-  const topKeys = Object.entries(CUR_BY_C)
-    .sort((a,b) => (S.metric==="gm" ? b[1].gm - a[1].gm : b[1].tot - a[1].tot))
-    .slice(0, 14).map(([k]) => k);
-  const nodeSet = new Set(topKeys);
-  if (S.selCountry) nodeSet.add(S.selCountry);
-  MICRO_3D.forEach(m => { if (CUR_BY_C[m.k]) nodeSet.add(m.k); });
-
   const accent = S.metric === "noli" ? pal.dotGreen : pal.dot;
   let selScreen = null;
 
-  for (const k of nodeSet) {
-    const ll = CENTER_LL[k];
-    if (!ll) continue;
+  if (S.selCountry && CENTER_LL[S.selCountry]) {
+    const ll = CENTER_LL[S.selCountry];
     const rp = rotatePt(llTo3D(ll[0], ll[1]), cosLon, sinLon, cosLat, sinLat);
-    if (rp[2] <= 0.04) continue;
-    const sx = CX + rp[0] * R, sy = CY - rp[1] * R;
-    const st = CUR_BY_C[k] || { tot:0, gm:0 };
-    const isSel = k === S.selCountry;
-    const visAlpha = Math.min(1, rp[2] * 2.4) * (S.selCountry && !isSel ? 0.35 : 1);
-
-    ctx.save();
-    ctx.globalAlpha = visAlpha;
-    if (isSel) {
-      // Shift5-style expanding technical corner bracket reticle!
-      const b = 12 + Math.sin(pulsePhase * Math.PI * 2) * 2.5;
-      const arm = 5;
-      ctx.strokeStyle = pal.selStroke;
-      ctx.lineWidth = 1.25;
+    if (rp[2] > 0.04) {
+      const sx = CX + rp[0] * R, sy = CY - rp[1] * R;
+      const st = CUR_BY_C[S.selCountry] || { tot:0, gm:0 };
+      const b = 12 + Math.sin(pulsePhase * Math.PI * 2) * 2.5, arm = 5;
+      ctx.save();
+      ctx.strokeStyle = pal.selStroke; ctx.lineWidth = 1.25;
       ctx.beginPath();
-      // TL
-      ctx.moveTo(sx - b, sy - b + arm); ctx.lineTo(sx - b, sy - b); ctx.lineTo(sx - b + arm, sy - b);
-      // TR
-      ctx.moveTo(sx + b - arm, sy - b); ctx.lineTo(sx + b, sy - b); ctx.lineTo(sx + b, sy - b + arm);
-      // BR
-      ctx.moveTo(sx + b, sy + b - arm); ctx.lineTo(sx + b, sy + b); ctx.lineTo(sx + b - arm, sy + b);
-      // BL
-      ctx.moveTo(sx - b + arm, sy + b); ctx.lineTo(sx - b, sy + b); ctx.lineTo(sx - b, sy + b - arm);
+      ctx.moveTo(sx-b, sy-b+arm); ctx.lineTo(sx-b, sy-b); ctx.lineTo(sx-b+arm, sy-b);
+      ctx.moveTo(sx+b-arm, sy-b); ctx.lineTo(sx+b, sy-b); ctx.lineTo(sx+b, sy-b+arm);
+      ctx.moveTo(sx+b, sy+b-arm); ctx.lineTo(sx+b, sy+b); ctx.lineTo(sx+b-arm, sy+b);
+      ctx.moveTo(sx-b+arm, sy+b); ctx.lineTo(sx-b, sy+b); ctx.lineTo(sx-b, sy+b-arm);
       ctx.stroke();
-
-      ctx.fillStyle = pal.selStroke;
-      ctx.fillRect(sx - 2.5, sy - 2.5, 5, 5);
+      ctx.fillStyle = pal.selStroke; ctx.fillRect(sx-2.5, sy-2.5, 5, 5);
+      ctx.restore();
       selScreen = [sx, sy, st];
-    } else {
-      ctx.fillStyle = accent;
-      ctx.fillRect(sx - 2, sy - 2, 4, 4);
     }
-    ctx.restore();
   }
 
-  // Seamless limb fade into page canvas
   const vig = ctx.createRadialGradient(CX - R*0.22, CY - R*0.28, R*0.52, CX, CY, R);
-  vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(1, pal.vig);
+  vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, pal.vig);
   ctx.fillStyle = vig;
   ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  // Technical architectural callout tag (0px radius, 1px hairline border)
   if (selScreen) {
     const [sx, sy, st] = selScreen;
-    const tagTxt = `${cLabel(S.selCountry).toUpperCase()} // ${fmtN(st.tot)}`;
-    ctx.font = "500 10.5px 'IBM Plex Mono', monospace";
-    const tw = ctx.measureText(tagTxt).width;
-    const pw = tw + 18, ph = 24;
-    const rightLimit = W <= 620 ? (W - 14) : (W - (W <= 860 ? 308 : 356));
-    let tx = sx + 22, ty = sy - 34;
+    const tagTxt = `${cLabel(S.selCountry).toUpperCase()} · ${fmtN(st.tot)}`;
+    ctx.font = "500 10.5px 'JetBrains Mono', monospace";
+    const tw = ctx.measureText(tagTxt).width, pw = tw + 18, ph = 24;
+    const rightLimit = W <= 620 ? (W - 14) : (W - (W <= 860 ? 296 : 348));
+    let tx = sx + 22, ty = sy - 32;
     if (tx + pw > rightLimit) tx = sx - pw - 22;
     if (tx < 16) tx = 16;
-    if (ty < 100) ty = sy + 20;
+    if (ty < 140) ty = sy + 20;
 
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(tx < sx ? tx + pw : tx, ty + ph / 2);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx < sx ? tx + pw : tx, ty + ph / 2);
     ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.stroke();
-
     ctx.fillStyle = pal.labelBg; ctx.strokeStyle = accent; ctx.lineWidth = 1;
-    ctx.fillRect(tx, ty, pw, ph);
-    ctx.strokeRect(tx, ty, pw, ph);
+    ctx.fillRect(tx, ty, pw, ph); ctx.strokeRect(tx, ty, pw, ph);
     ctx.fillStyle = pal.labelInk; ctx.textBaseline = "middle";
     ctx.fillText(tagTxt, tx + 9, ty + ph / 2 + 0.5);
   }
@@ -1419,19 +1157,17 @@ canvas.addEventListener("pointermove", e => {
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
     const sens = 180 / (Math.PI * R);
-    S.rotLon -= dx * sens;
-    S.rotLat = Math.max(-60, Math.min(62, S.rotLat + dy * sens));
+    S.rotLon -= dx * sens; S.rotLat = Math.max(-60, Math.min(62, S.rotLat + dy * sens));
     S.velLon = -dx * sens * 0.45; S.velLat = dy * sens * 0.45;
     lastX = e.clientX; lastY = e.clientY;
-    gTip.classList.remove("show");
-    return;
+    gTip.classList.remove("show"); return;
   }
   const hit = pickCountryAt(mx, my);
   S.hoverCountry = hit;
   canvas.style.cursor = hit ? "pointer" : "grab";
   if (hit) {
     const st = CUR_BY_C[hit] || { tot:0, gm:0 };
-    gTip.innerHTML = `${cLabel(hit)} <span style="color:var(--accent)">// ${fmtN(st.tot)}</span> · GM ${st.gm}`;
+    gTip.innerHTML = `${cLabel(hit)} <span style="color:var(--accent)">· ${fmtN(st.tot)}</span> (GM ${st.gm})`;
     gTip.style.left = (e.clientX + 14) + "px"; gTip.style.top = (e.clientY - 12) + "px";
     gTip.classList.add("show");
   } else gTip.classList.remove("show");
@@ -1457,8 +1193,8 @@ function populateCompareSelects() {
 
 function drawActivityChart(sliceA, sliceB) {
   const svg = document.getElementById("act-svg");
-  const Wc = 380, Hc = 180, pL = 36, pR = 16, pT = 16, pB = 26;
-  const lbls = S.lang === "ru" ? ["≤7Д","≤30Д","≤90Д","≤180Д","≤1Г"] : ["≤7D","≤30D","≤90D","≤180D","≤1Y"];
+  const Wc = 380, Hc = 184, pL = 36, pR = 16, pT = 16, pB = 26;
+  const lbls = S.lang === "ru" ? ["≤7д","≤30д","≤90д","≤180д","≤1г"] : ["≤7d","≤30d","≤90d","≤180d","≤1y"];
   const rate = (arr, d) => arr.length ? (arr.filter(r => r[2] >= 0 && r[2] <= d).length * 100 / arr.length) : 0;
   const valsA = HORIZONS.map(d => rate(sliceA, d)), valsB = HORIZONS.map(d => rate(sliceB, d));
   const xOf = i => pL + (i / 4) * (Wc - pL - pR), yOf = v => pT + (1 - v / 100) * (Hc - pT - pB);
@@ -1467,25 +1203,18 @@ function drawActivityChart(sliceA, sliceB) {
   [0, 25, 50, 75, 100].forEach(gv => {
     const y = yOf(gv).toFixed(1);
     out += `<line x1="${pL}" y1="${y}" x2="${Wc-pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1"/>`;
-    out += `<text x="${pL-7}" y="${(Number(y)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.5">${gv}%</text>`;
+    out += `<text x="${pL-7}" y="${(Number(y)+3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.5">${gv}%</text>`;
   });
   lbls.forEach((l, i) => {
-    out += `<text x="${xOf(i).toFixed(1)}" y="${Hc-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.55">${l}</text>`;
+    out += `<text x="${xOf(i).toFixed(1)}" y="${Hc-6}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.55">${l}</text>`;
   });
-
   const pathA = valsA.map((v,i) => `${i===0?'M':'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
   const pathB = valsB.map((v,i) => `${i===0?'M':'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
   out += `<path d="${pathA} L ${xOf(4).toFixed(1)} ${yOf(0).toFixed(1)} L ${pL} ${yOf(0).toFixed(1)} Z" fill="var(--accent)" fill-opacity="0.08"/>`;
   out += `<path d="${pathB}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>`;
   out += `<path d="${pathA}" fill="none" stroke="var(--accent)" stroke-width="2.2" class="line-draw"/>`;
-  valsB.forEach((v, i) => {
-    const x = xOf(i).toFixed(1), y = yOf(v).toFixed(1);
-    out += `<rect x="${(Number(x)-2.8).toFixed(1)}" y="${(Number(y)-2.8).toFixed(1)}" width="5.6" height="5.6" fill="var(--blue)"/>`;
-  });
-  valsA.forEach((v, i) => {
-    const x = xOf(i).toFixed(1), y = yOf(v).toFixed(1);
-    out += `<rect x="${(Number(x)-3.2).toFixed(1)}" y="${(Number(y)-3.2).toFixed(1)}" width="6.4" height="6.4" fill="var(--accent)"/>`;
-  });
+  valsB.forEach((v, i) => { out += `<rect x="${(xOf(i)-2.6).toFixed(1)}" y="${(yOf(v)-2.6).toFixed(1)}" width="5.2" height="5.2" fill="var(--blue)"/>`; });
+  valsA.forEach((v, i) => { out += `<rect x="${(xOf(i)-3).toFixed(1)}" y="${(yOf(v)-3).toFixed(1)}" width="6" height="6" fill="var(--accent)"/>`; });
   svg.innerHTML = out;
 }
 
@@ -1494,130 +1223,97 @@ function updateUI() {
   computeFiltered();
 
   document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("on", x.dataset.lang === S.lang));
-  document.querySelectorAll(".sc-btn").forEach(x => x.classList.toggle("on", x.dataset.preset === S.preset));
+  document.querySelectorAll(".pl-btn").forEach(x => x.classList.toggle("on", x.dataset.preset === S.preset));
   document.querySelectorAll("[data-metric]").forEach(x => x.classList.toggle("on", x.dataset.metric === S.metric));
-  document.querySelectorAll(".sp-btn").forEach(x => x.classList.toggle("on", x.dataset.sort === S.sort));
   document.querySelectorAll("#tier-pills .sf-btn").forEach(x => x.classList.toggle("on", x.dataset.tier === S.tier));
   document.querySelectorAll("#li-pills .sf-btn").forEach(x => x.classList.toggle("on", x.dataset.li === S.liMode));
-  document.getElementById("btn-spin").classList.toggle("on", S.autoSpin);
-  document.getElementById("btn-spin").textContent = S.autoSpin ? "[ SPIN: ON ]" : "[ SPIN: OFF ]";
 
   const slD = document.getElementById("sl-days"), slG = document.getElementById("sl-gold");
   slD.value = S.dayIdx; slG.value = S.minGold;
   const dPct = (S.dayIdx / 5) * 100, gPct = (S.minGold / 10) * 100;
-  slD.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${dPct}%, var(--line-strong) ${dPct}%)`;
-  slG.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${gPct}%, var(--line-strong) ${gPct}%)`;
+  slD.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${dPct}%, var(--line-2) ${dPct}%)`;
+  slG.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${gPct}%, var(--line-2) ${gPct}%)`;
 
-  document.getElementById("t-sub").textContent = ru ? "СРЕЗ KAGGLE · 2 804" : "KAGGLE CENSUS · 2,804";
-  document.getElementById("t-kicker").textContent = ru ? "30.09.2026 · ГЛОБАЛЬНЫЙ СРЕЗ" : "09.30.2026 · GLOBAL SNAPSHOT";
   document.getElementById("t-h1").innerHTML = ru
-    ? "Где на самом деле находятся <em>2 804</em> Kaggle Masters"
-    : "Where the <em>2,804</em> Kaggle Masters actually are";
+    ? "2 804 Kaggle Masters.<br><span>601</span> в LinkedIn."
+    : "2,804 Kaggle Masters.<br><span>601</span> on LinkedIn.";
+  document.getElementById("t-sub").textContent = ru
+    ? "Срез всех Kaggle Competition Masters и Grandmasters · 30.09.2026."
+    : "Live global snapshot of Kaggle Competition Masters & Grandmasters · Sep 30, 2026.";
 
   document.getElementById("pr-act90").textContent = ru ? "Активны ≤90д" : "Active ≤90d";
-  document.getElementById("pr-601").textContent = ru ? "≤90д + LinkedIn" : "≤90d + LinkedIn";
-  document.getElementById("pr-off").textContent = ru ? "Без LinkedIn" : "Off-Radar";
-  document.getElementById("pr-gm").textContent = "Grandmasters";
-  document.getElementById("pr-all").textContent = ru ? "Вся база" : "Full Pool";
-  document.getElementById("mm-pool").textContent = ru ? "Пул" : "Pool";
-  document.getElementById("dl-act").textContent = ru ? "Активны ≤90д" : "Active ≤90d";
-  document.getElementById("dl-noli").textContent = ru ? "Без LinkedIn" : "Off-Radar";
-  document.getElementById("c-search").placeholder = ru ? "ПОИСК СТРАНЫ..." : "FILTER TERRITORY...";
-  document.getElementById("so-tot").textContent = ru ? "Пул" : "Pool";
+  document.getElementById("pr-601").textContent = ru ? "LinkedIn · 601" : "LinkedIn · 601";
+  document.getElementById("pr-off").textContent = ru ? "Без LinkedIn · 713" : "Off-Radar · 713";
+  document.getElementById("pr-gm").textContent = "Grandmasters · 408";
+  document.getElementById("pr-all").textContent = ru ? "Все · 2 804" : "All · 2,804";
+  document.getElementById("c-search").placeholder = ru ? "Поиск страны..." : "Search country...";
 
-  document.getElementById("t-wtab1").textContent = ru ? "01 // Фильтры и воронка" : "01 // Filters & Funnel";
-  document.getElementById("t-wtab2").textContent = ru ? "02 // Сравнить 2 страны" : "02 // Compare 2 Countries";
+  document.getElementById("t-wtab1").textContent = ru ? "01. Воронка и фильтры" : "01. Funnel & Filters";
+  document.getElementById("t-wtab2").textContent = ru ? "02. Сравнить 2 страны" : "02. Compare 2 Countries";
   document.getElementById("t-tier").textContent = ru ? "Титул" : "Tier";
   document.getElementById("tb-all").textContent = ru ? "Все" : "All";
-  document.getElementById("t-days").textContent = ru ? "Окно активности" : "Activity Window";
+  document.getElementById("t-days").textContent = ru ? "Активность" : "Activity";
   document.getElementById("day-ticks").innerHTML = ru
     ? "<span>7д</span><span>30д</span><span>90д</span><span>180д</span><span>1г</span><span>Все</span>"
     : "<span>7d</span><span>30d</span><span>90d</span><span>180d</span><span>1y</span><span>All</span>";
-  document.getElementById("t-gold").textContent = ru ? "Мин. золота" : "Min Gold Medals";
+  document.getElementById("t-gold").textContent = ru ? "Мин. золота" : "Min Gold";
   document.getElementById("lb-all").textContent = ru ? "Все" : "All";
   document.getElementById("lb-yes").textContent = ru ? "Есть" : "Listed";
   document.getElementById("lb-no").textContent = ru ? "Нет" : "Off-Radar";
-  document.getElementById("fkl-pool").textContent = ru ? "В выборке" : "Matching";
-  document.getElementById("fkl-noli").textContent = ru ? "Без LinkedIn" : "Off-Radar";
-  document.getElementById("fkl-gold").textContent = ru ? "Золота" : "Gold Medals";
+  document.getElementById("t-colormode").textContent = ru ? "Подсветка глобуса" : "Globe Coloring";
+  document.getElementById("mm-pool").textContent = ru ? "Размер пула" : "Pool Size";
+  document.getElementById("mm-noli").textContent = ru ? "Без LinkedIn %" : "Off-Radar %";
   document.getElementById("th-m").textContent = ru ? "Показатель · 30.09.2026" : "Metric · 09.30.2026";
   document.getElementById("t-act-title").textContent = ru ? "Кривая активности по горизонтам" : "Activity Curve by Horizon";
   document.getElementById("t-act-sub").textContent = ru ? "Доля профилей страны, активных на Kaggle за N дней" : "Share of profiles active on Kaggle within the last N days";
   document.getElementById("t-foot").textContent = ru
-    ? "ОБЕЗЛИЧЕННЫЙ СРЕЗ KAGGLE COMPETITION MASTERS & GRANDMASTERS · 30.09.2026 · БЕЗ ПЕРСОНАЛЬНЫХ ДАННЫХ"
-    : "ANONYMIZED KAGGLE COMPETITION MASTERS & GRANDMASTERS SNAPSHOT · 09.30.2026 · ZERO PII";
+    ? "Обезличенный срез Kaggle Competition Masters & Grandmasters · 30.09.2026 · Без ПДн"
+    : "Anonymized Kaggle Competition Masters & Grandmasters · 09.30.2026 · Zero PII";
 
   const maxD = DAY_BUCKETS[S.dayIdx];
-  const dayTxt = maxD >= 999999 ? (ru ? "За всё время" : "All time") : (ru ? `≤ ${maxD}д` : `≤ ${maxD}d`);
+  const dayTxt = maxD >= 999999 ? (ru ? "Всё время" : "All time") : (ru ? `≤ ${maxD}д` : `≤ ${maxD}d`);
   document.getElementById("v-days").textContent = dayTxt;
   document.getElementById("v-gold").textContent = S.minGold === 0 ? "0+" : `${S.minGold}+`;
 
-  // 1. Dossier with Shift5 scramble decode
+  // Right Rail Header (clean, single summary line)
   const resetBtn = document.getElementById("dos-reset");
   if (S.selCountry) {
     const cur = CUR_BY_C[S.selCountry] || { tot:0, gm:0, noli:0, gold:0 };
-    const full = FULL_STATS[S.selCountry] || { tot:0, gm:0, act90:0, noli:0, gold:0, h:[0,0,0,0,0] };
-    document.getElementById("dos-kicker").textContent = ru ? "// ФОКУС НА СТРАНЕ" : "// TERRITORY FOCUS";
+    const full = FULL_STATS[S.selCountry] || { tot:0, gm:0, act90:0, noli:0 };
     document.getElementById("dos-name").textContent = cLabel(S.selCountry);
+    scrambleNum(document.getElementById("d-tot"), fmtN(cur.tot));
+    document.getElementById("d-summary").textContent = ru
+      ? `${cur.gm} GM · ${pct(full.act90, full.tot)} ≤90д · ${cur.tot ? pct(cur.noli, cur.tot) : pct(full.noli, full.tot)} без LI`
+      : `${cur.gm} GM · ${pct(full.act90, full.tot)} ≤90d · ${cur.tot ? pct(cur.noli, cur.tot) : pct(full.noli, full.tot)} no LI`;
     resetBtn.style.display = "inline-block";
-    resetBtn.textContent = ru ? "[ × ВЕСЬ МИР ]" : "[ × GLOBAL ]";
-    scrambleText(document.getElementById("d-tot"), fmtN(cur.tot), true);
-    scrambleText(document.getElementById("d-gm"), `${cur.gm}/${full.gm}`, true);
-    scrambleText(document.getElementById("d-act"), pct(full.act90, full.tot), true);
-    scrambleText(document.getElementById("d-noli"), cur.tot ? pct(cur.noli, cur.tot) : pct(full.noli, full.tot), true);
-    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7Д→1Г · ЗОЛОТО: " : "7D→1Y · GOLD: ") + `<b style="color:var(--ink)">${fmtN(cur.gold)}</b>`;
-    document.getElementById("d-spark").innerHTML = full.h.map(v => {
-      const p = full.tot ? Math.max(16, Math.round(v * 100 / full.tot)) : 16;
-      return `<div class="sb-col" style="height:${Math.round(p * 0.18)}px"></div>`;
-    }).join("");
+    resetBtn.textContent = ru ? "× Все" : "× All";
   } else {
     const gmAll = CUR_POOL_GLOBAL.filter(r => r[0]===1).length;
     const noliAll = CUR_POOL_GLOBAL.filter(r => r[6]===0).length;
-    const goldAll = CUR_POOL_GLOBAL.reduce((a,r) => a + r[3], 0);
     const act90All = DATA.filter(r => r[2]>=0 && r[2]<=90).length;
-    document.getElementById("dos-kicker").textContent = ru ? "// ГЛОБАЛЬНЫЙ ИНДЕКС" : "// GLOBAL INDEX";
     document.getElementById("dos-name").textContent = ru ? "Весь мир" : "Global Pool";
+    scrambleNum(document.getElementById("d-tot"), fmtN(CUR_POOL_GLOBAL.length));
+    document.getElementById("d-summary").textContent = ru
+      ? `${gmAll} GM · ${pct(act90All, DATA.length)} ≤90д · ${pct(noliAll, CUR_POOL_GLOBAL.length)} без LI`
+      : `${gmAll} GM · ${pct(act90All, DATA.length)} ≤90d · ${pct(noliAll, CUR_POOL_GLOBAL.length)} no LI`;
     resetBtn.style.display = "none";
-    scrambleText(document.getElementById("d-tot"), fmtN(CUR_POOL_GLOBAL.length), true);
-    scrambleText(document.getElementById("d-gm"), fmtN(gmAll), true);
-    scrambleText(document.getElementById("d-act"), pct(act90All, DATA.length), true);
-    scrambleText(document.getElementById("d-noli"), pct(noliAll, CUR_POOL_GLOBAL.length), true);
-    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7Д→1Г · ЗОЛОТО: " : "7D→1Y · GOLD: ") + `<b style="color:var(--ink)">${fmtN(goldAll)}</b>`;
-    document.getElementById("d-spark").innerHTML = HORIZONS.map(d => {
-      const cnt = DATA.filter(r => r[2]>=0 && r[2]<=d).length;
-      const p = Math.max(16, Math.round(cnt * 100 / DATA.length));
-      return `<div class="sb-col" style="height:${Math.round(p * 0.18)}px"></div>`;
-    }).join("");
   }
 
-  // 2. Indexed Territory List
+  // Shift5 'System Status' Country List
   const q = S.search.trim().toLowerCase();
   const rows = Object.entries(CUR_BY_C)
     .filter(([k]) => CENTER_LL[k])
     .filter(([k]) => !q || k.toLowerCase().includes(q) || (C_RU[k] || "").toLowerCase().includes(q))
-    .sort((a, b) => {
-      if (S.sort === "gm") return b[1].gm - a[1].gm || b[1].tot - a[1].tot;
-      if (S.sort === "noli") {
-        const pa = a[1].tot >= 3 ? a[1].noli / a[1].tot : -1;
-        const pb = b[1].tot >= 3 ? b[1].noli / b[1].tot : -1;
-        return pb - pa || b[1].tot - a[1].tot;
-      }
-      return b[1].tot - a[1].tot;
-    });
-  document.getElementById("t-ccount").textContent = ru ? `${rows.length} СТРАН` : `${rows.length} TERRITORIES`;
-  const maxTot = rows.length ? Math.max(...rows.map(x => x[1].tot)) : 1;
+    .sort((a, b) => (S.metric === "gm" ? (b[1].gm - a[1].gm || b[1].tot - a[1].tot) : (b[1].tot - a[1].tot)));
+
+  document.getElementById("t-ccount").textContent = `${rows.length}`;
   const listEl = document.getElementById("c-list");
   listEl.innerHTML = rows.map(([k, st], idx) => `
     <button class="c-item ${S.selCountry===k?'sel':''}" data-k="${k}" role="option" aria-selected="${S.selCountry===k}">
-      <span class="ci-idx mono">${String(idx + 1).padStart(2, '0')}</span>
-      <span class="ci-mid">
-        <span class="ci-name">${cLabel(k)}</span>
-        <span class="ci-rule">
-          <span class="ci-gm" style="width:${(st.gm*100/maxTot).toFixed(1)}%"></span>
-          <span class="ci-m" style="width:${(st.m*100/maxTot).toFixed(1)}%"></span>
-        </span>
-      </span>
-      <span class="ci-right mono"><span class="ci-tot">${st.tot}</span><span class="ci-meta">GM ${st.gm} · ${pct(st.noli, st.tot)}</span></span>
+      <span class="ci-idx mono">${String(idx + 1).padStart(2, '0')}.</span>
+      <span class="ci-name mono">${cLabel(k)}</span>
+      <span class="ci-tot mono">${S.metric === "gm" ? st.gm : st.tot}</span>
+      <span class="ci-dot"></span>
     </button>
   `).join("");
   listEl.querySelectorAll(".c-item").forEach(btn => {
@@ -1626,7 +1322,7 @@ function updateUI() {
     btn.addEventListener("mouseleave", () => { S.hoverCountry = null; });
   });
 
-  // 3. Lower Funnel
+  // Funnel
   const pool = filterPool(false);
   const baseTierPool = DATA.filter(r =>
     (S.tier === "all" || (S.tier === "gm" ? r[0]===1 : r[0]===0)) &&
@@ -1636,23 +1332,22 @@ function updateUI() {
   const afterAct = afterGold.filter(r => maxD >= 999999 || (r[2] >= 0 && r[2] <= maxD));
   const noLI = pool.filter(r => r[6] === 0).length;
   const gmInPool = pool.filter(r => r[0] === 1).length;
-  const sumGold = pool.reduce((a, r) => a + r[3], 0);
-
   const scopeWord = S.selCountry ? cLabel(S.selCountry) : (ru ? "весь мир" : "global pool");
   const tierWord = S.tier === "gm" ? "Grandmasters" : S.tier === "m" ? "Masters" : (ru ? "Masters и GM" : "Masters & GMs");
+
   document.getElementById("ex-verdict").innerHTML = ru
     ? `<em>${fmtN(pool.length)} из ${fmtN(baseTierPool.length)}</em> (${pct(pool.length, baseTierPool.length)}) — ${tierWord}, ${dayTxt.toLowerCase()}`
     : `<em>${fmtN(pool.length)} of ${fmtN(baseTierPool.length)}</em> (${pct(pool.length, baseTierPool.length)}) ${tierWord}, ${dayTxt.toLowerCase()}`;
   document.getElementById("ex-sub").textContent = ru
-    ? `Охват: ${scopeWord}. Включает ${fmtN(gmInPool)} Grandmasters; ${fmtN(noLI)} (${pct(noLI, pool.length)}) без ссылки на LinkedIn.`
-    : `Scope: ${scopeWord}. Includes ${fmtN(gmInPool)} Grandmasters; ${fmtN(noLI)} (${pct(noLI, pool.length)}) have no LinkedIn link.`;
+    ? `Охват: ${scopeWord}. ${fmtN(gmInPool)} Grandmasters · ${fmtN(noLI)} (${pct(noLI, pool.length)}) без LinkedIn.`
+    : `Scope: ${scopeWord}. ${fmtN(gmInPool)} Grandmasters · ${fmtN(noLI)} (${pct(noLI, pool.length)}) with no LinkedIn link.`;
 
   const denom = Math.max(1, baseTierPool.length);
   const funnelRows = [
-    [ru ? "01 Стартовый пул" : "01 Starting pool", baseTierPool.length, ""],
-    [ru ? `02 Золото ≥ ${S.minGold}` : `02 Gold ≥ ${S.minGold}`, afterGold.length, ""],
-    [ru ? `03 Активны (${dayTxt})` : `03 Active (${dayTxt})`, afterAct.length, "hi"],
-    [ru ? "04 Есть в LinkedIn" : "04 LinkedIn listed", afterAct.filter(r => r[6] === 1).length, "ok"]
+    [ru ? "01. Стартовый пул" : "01. Starting pool", baseTierPool.length, ""],
+    [ru ? `02. Золото ≥ ${S.minGold}` : `02. Gold ≥ ${S.minGold}`, afterGold.length, ""],
+    [ru ? `03. Активны (${dayTxt})` : `03. Active (${dayTxt})`, afterAct.length, "hi"],
+    [ru ? "04. Есть в LinkedIn" : "04. LinkedIn listed", afterAct.filter(r => r[6] === 1).length, "ok"]
   ];
   document.getElementById("funnel").innerHTML = funnelRows.map(([lbl, n, cls]) => `
     <div class="f-row mono">
@@ -1662,14 +1357,11 @@ function updateUI() {
     </div>
   `).join("");
 
-  document.getElementById("fk-pool").textContent = fmtN(pool.length);
-  document.getElementById("fk-noli").textContent = pct(noLI, pool.length);
-  document.getElementById("fk-gold").textContent = fmtN(sumGold);
-  document.getElementById("unk-caveat").innerHTML = ru
-    ? `<b>МЕТОДОЛОГИЯ:</b> В текущем глобальном фильтре у <b>${fmtN(UNK_COUNT)}</b> профилей (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) страна не указана (473 / 16.9% в полной базе). Поле Country заполняется вручную и не равно гражданству или праву на работу.`
-    : `<b>METHODOLOGY:</b> In the current global filter, <b>${fmtN(UNK_COUNT)}</b> profiles (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) leave Country blank (473 / 16.9% across all 2,804). Kaggle's Country field is self-reported and does not equal citizenship or work authorization.`;
+  document.getElementById("unk-caveat").textContent = ru
+    ? `У ${fmtN(UNK_COUNT)} профилей (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) в текущем фильтре страна не указана (473 / 16.9% в полной базе). Поле Country заполняется вручную и не равно гражданству.`
+    : `${fmtN(UNK_COUNT)} profiles (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) in this filter leave Country blank (473 / 16.9% overall). Country is self-reported and does not equal citizenship.`;
 
-  // 4. Compare 2 Countries (& CIS)
+  // Compare
   populateCompareSelects();
   const sA = countrySlice(S.cmpA), sB = countrySlice(S.cmpB);
   const gmA = sA.filter(r => r[0]===1).length, gmB = sB.filter(r => r[0]===1).length;
@@ -1681,43 +1373,37 @@ function updateUI() {
   const actDiff = Math.abs(r90A - r90B).toFixed(1);
 
   document.getElementById("cmp-verdict").innerHTML = ru
-    ? `<em>${actWinner}</em> выше по активности за 90 дней на <em>+${actDiff} п.п.</em>`
-    : `<em>${actWinner}</em> leads 90-day active share by <em>+${actDiff} pp</em>`;
-  document.getElementById("cmp-sub").textContent = ru
-    ? `Grandmasters: ${gmA} (${cLabel(S.cmpA)}) против ${gmB} (${cLabel(S.cmpB)}).`
-    : `Grandmasters: ${gmA} (${cLabel(S.cmpA)}) vs ${gmB} (${cLabel(S.cmpB)}).`;
+    ? `<em>${actWinner}</em> выше по активности ≤90д на <em>+${actDiff} п.п.</em>`
+    : `<em>${actWinner}</em> leads 90-day activity by <em>+${actDiff} pp</em>`;
+  document.getElementById("cmp-sub").textContent = `Grandmasters: ${gmA} (${cLabel(S.cmpA)}) vs ${gmB} (${cLabel(S.cmpB)}).`;
   document.getElementById("th-ca").textContent = cLabel(S.cmpA);
   document.getElementById("th-cb").textContent = cLabel(S.cmpB);
   document.getElementById("lg-ca").textContent = cLabel(S.cmpA);
   document.getElementById("lg-cb").textContent = cLabel(S.cmpB);
-  document.getElementById("fly-a").textContent = `↗ GLOBE: ${cLabel(S.cmpA)}`;
-  document.getElementById("fly-b").textContent = `↗ GLOBE: ${cLabel(S.cmpB)}`;
+  document.getElementById("fly-a").textContent = `↗ Globe: ${cLabel(S.cmpA)}`;
+  document.getElementById("fly-b").textContent = `↗ Globe: ${cLabel(S.cmpB)}`;
 
   document.getElementById("cmp-tbody").innerHTML = `
     <tr><td>${ru?"Всего профилей":"Total profiles"}</td><td class="b">${fmtN(sA.length)}</td><td class="b">${fmtN(sB.length)}</td></tr>
     <tr><td>Grandmasters</td><td class="b">${gmA} (${pct(gmA,sA.length)})</td><td class="b">${gmB} (${pct(gmB,sB.length)})</td></tr>
     <tr><td>${ru?"Активны ≤ 90д":"Active ≤ 90d"}</td><td class="b">${pct(act90A,sA.length)}</td><td class="b">${pct(act90B,sB.length)}</td></tr>
     <tr><td>${ru?"Золотые медали":"Gold medals"}</td><td>${fmtN(goldA)}</td><td>${fmtN(goldB)}</td></tr>
-    <tr><td>${ru?"Без LinkedIn":"Off-Radar (No LI)"}</td><td>${pct(noliA,sA.length)}</td><td>${pct(noliB,sB.length)}</td></tr>
+    <tr><td>${ru?"Без LinkedIn":"Off-Radar"}</td><td>${pct(noliA,sA.length)}</td><td>${pct(noliB,sB.length)}</td></tr>
   `;
   drawActivityChart(sA, sB);
   document.getElementById("cmp-caveat").textContent = ru
-    ? "Оговорка: поле Country заполняется вручную и не равно гражданству или праву на работу; 16.9% профилей не указали страну."
-    : "Note: Country is self-reported and does not equal citizenship or work authorization; 16.9% leave it blank.";
+    ? "Поле Country заполняется вручную и не равно гражданству или праву на работу; 16.9% профилей не указали страну."
+    : "Country is self-reported and does not equal citizenship or work authorization; 16.9% leave it blank.";
 }
 
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; updateUI(); }));
 document.getElementById("theme-btn").addEventListener("click", () => {
   S.theme = S.theme === "dark" ? "paper" : "dark";
   document.documentElement.setAttribute("data-theme", S.theme);
-  document.getElementById("theme-btn").textContent = S.theme === "paper" ? "[ DARK ]" : "[ PAPER ]";
+  document.getElementById("theme-btn").textContent = S.theme === "paper" ? "Dark" : "Paper";
 });
-document.querySelectorAll(".sc-btn").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
+document.querySelectorAll(".pl-btn").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 document.querySelectorAll("[data-metric]").forEach(b => b.addEventListener("click", () => { S.metric = b.dataset.metric; updateUI(); }));
-document.querySelectorAll(".sp-btn").forEach(b => b.addEventListener("click", () => { S.sort = b.dataset.sort; updateUI(); }));
-document.getElementById("btn-spin").addEventListener("click", () => {
-  S.autoSpin = !S.autoSpin; if (S.autoSpin) S.animatingToTarget = false; updateUI();
-});
 document.getElementById("dos-reset").addEventListener("click", () => focusCountry(null, true));
 document.getElementById("c-search").addEventListener("input", e => { S.search = e.target.value; updateUI(); });
 
