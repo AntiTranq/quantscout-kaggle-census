@@ -118,28 +118,20 @@
   /* Bold NON-Sans-style display headline floating over open space (upper-left) */
   .hero-copy {
     position: absolute;
-    top: 32px; left: 26px;
+    top: 30px; left: 26px;
     z-index: 3;
     pointer-events: none;
-    max-width: 440px;
+    max-width: 580px;
   }
   .hero-h1 {
-    font-size: clamp(32px, 3.8vw, 52px);
+    font-size: clamp(38px, 4.7vw, 66px);
     font-weight: 500;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    letter-spacing: -0.042em;
+    line-height: 0.96;
     color: var(--ink);
     text-shadow: 0 4px 28px var(--bg);
   }
   .hero-h1 span { color: var(--accent); }
-  .hero-sub {
-    margin-top: 12px;
-    font-size: 13.5px;
-    font-weight: 400;
-    color: var(--ink-2);
-    max-width: 340px;
-    text-shadow: 0 2px 16px var(--bg);
-  }
 
   /* Quiet single-line preset switcher anchored bottom-left */
   .preset-line {
@@ -484,7 +476,6 @@
 
     <div class="hero-copy anim-in">
       <h1 class="hero-h1" id="t-h1">2,804 Kaggle Masters.<br><span>601</span> on LinkedIn.</h1>
-      <p class="hero-sub" id="t-sub">Live global snapshot of Kaggle Competition Masters &amp; Grandmasters · Sep 30, 2026.</p>
     </div>
 
     <nav class="preset-line mono" aria-label="Quick slices">
@@ -1237,9 +1228,6 @@ function updateUI() {
   document.getElementById("t-h1").innerHTML = ru
     ? "2 804 Kaggle Masters.<br><span>601</span> в LinkedIn."
     : "2,804 Kaggle Masters.<br><span>601</span> on LinkedIn.";
-  document.getElementById("t-sub").textContent = ru
-    ? "Срез всех Kaggle Competition Masters и Grandmasters · 30.09.2026."
-    : "Live global snapshot of Kaggle Competition Masters & Grandmasters · Sep 30, 2026.";
 
   document.getElementById("pr-act90").textContent = ru ? "Активны ≤90д" : "Active ≤90d";
   document.getElementById("pr-601").textContent = ru ? "LinkedIn · 601" : "LinkedIn · 601";
