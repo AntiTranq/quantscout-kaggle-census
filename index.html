@@ -5,97 +5,199 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>QuantScout · Kaggle Talent Census 2026 (N = 2,804)</title>
   
-  <meta name="description" content="Interactive 3D global census of all 2,804 Kaggle Competition Masters and Grandmasters (Sep 30, 2026). Filter by tier, activity window, gold medals, LinkedIn visibility, and compare countries.">
+  <meta name="description" content="QuantScout Global Kaggle Talent Census (N = 2,804, Sep 30, 2026). Interactive 3D globe, sourcing funnel, and country comparison.">
   <meta property="og:title" content="QuantScout · Kaggle Talent Census 2026 (N = 2,804)">
-  <meta property="og:description" content="Explore all 2,804 Kaggle Masters & Grandmasters on an interactive 3D globe, inspect the 2,804 → 601 sourcing funnel, and compare countries.">
+  <meta property="og:description" content="Explore all 2,804 Kaggle Competition Masters & Grandmasters on an interactive 3D globe, inspect the 2,804 → 601 funnel, and compare countries.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <style>
 
   :root {
-    --qs-bg: #07080A;
-    --qs-panel: rgba(13, 15, 19, 0.80);
-    --qs-surface: #0E1014;
-    --qs-surface-2: rgba(24, 28, 35, 0.82);
-    --qs-surface-3: rgba(34, 39, 49, 0.88);
-    --qs-ink: #F0EEE9;
-    --qs-muted: #8E96A2;
-    --qs-border: rgba(240, 238, 233, 0.10);
-    --qs-border-strong: rgba(240, 238, 233, 0.19);
-    --qs-amber: #F2A51A;
-    --qs-amber-soft: rgba(242, 165, 26, 0.15);
-    --qs-blue: #4C8BF5;
-    --qs-green: #16A36D;
-    --qs-green-soft: rgba(22, 163, 109, 0.14);
+    --bg: #050506;
+    --rail-bg: rgba(5, 5, 6, 0.72);
+    --surface: #0A0A0C;
+    --surface-hover: rgba(242, 240, 234, 0.05);
+    --ink: #F2F0EA;
+    --ink-2: #B8B6AF;
+    --muted: #6F6E6A;
+    --line: rgba(242, 240, 234, 0.13);
+    --line-strong: rgba(242, 240, 234, 0.28);
+    --accent: #F2A51A;
+    --accent-dim: rgba(242, 165, 26, 0.12);
+    --blue: #5B8DEF;
+    --green: #17A36B;
+    --ease: cubic-bezier(0.19, 1, 0.22, 1);
   }
   [data-theme="paper"] {
-    --qs-bg: #F3EEE3;
-    --qs-panel: rgba(250, 247, 240, 0.86);
-    --qs-surface: #FAF7F0;
-    --qs-surface-2: rgba(235, 228, 214, 0.86);
-    --qs-surface-3: rgba(221, 212, 194, 0.92);
-    --qs-ink: #10382F;
-    --qs-muted: #4A635C;
-    --qs-border: rgba(16, 56, 47, 0.14);
-    --qs-border-strong: rgba(16, 56, 47, 0.25);
-    --qs-amber: #B86B1B;
-    --qs-amber-soft: rgba(184, 107, 27, 0.14);
-    --qs-blue: #235A9E;
-    --qs-green: #137A55;
-    --qs-green-soft: rgba(19, 122, 85, 0.12);
+    --bg: #F2ECE0;
+    --rail-bg: rgba(242, 236, 224, 0.80);
+    --surface: #ECE5D7;
+    --surface-hover: rgba(16, 56, 47, 0.055);
+    --ink: #102B24;
+    --ink-2: #35524A;
+    --muted: #647B73;
+    --line: rgba(16, 43, 36, 0.16);
+    --line-strong: rgba(16, 43, 36, 0.34);
+    --accent: #B56213;
+    --accent-dim: rgba(181, 98, 19, 0.11);
+    --blue: #1F579C;
+    --green: #127852;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: var(--qs-amber-soft); color: var(--qs-ink); }
+  ::selection { background: var(--accent); color: #050506; }
   body {
-    font-family: "Inter", var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
-    font-feature-settings: "cv01", "ss03";
-    color: var(--qs-ink);
-    line-height: 1.46;
+    font-family: "Archivo", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    line-height: 1.42;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  .mono { font-family: "IBM Plex Mono", var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
-  .serif { font-family: "Newsreader", Georgia, serif; letter-spacing: -0.025em; }
-  button, input, select { font-family: inherit; }
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .editorial {
+    font-family: "Instrument Serif", "Newsreader", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  button, input, select { font-family: inherit; border-radius: 0; }
   button, select { cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--qs-amber); outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 1px solid var(--accent); outline-offset: 2px;
+  }
 
   @keyframes owlBlink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    95.5% { transform: scaleY(0.08); }
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.06); }
   }
-  .owl-eye { transform-origin: 70px 35.3px; animation: owlBlink 6.5s ease-in-out infinite; }
-  @keyframes dotBreathe {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.8); }
+  .owl-eye { transform-origin: 70px 35.3px; animation: owlBlink 6.8s ease-in-out infinite; }
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  .live-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--qs-amber); box-shadow: 0 0 8px var(--qs-amber);
-    display: inline-block; animation: dotBreathe 2.8s ease-in-out infinite;
-  }
-  @keyframes drawLine {
-    from { stroke-dashoffset: 600; }
-    to { stroke-dashoffset: 0; }
-  }
-  .line-draw { stroke-dasharray: 600; animation: drawLine 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .anim-in { animation: revealUp 700ms var(--ease) both; }
+  .anim-d1 { animation-delay: 80ms; }
+  .anim-d2 { animation-delay: 160ms; }
+  @keyframes drawLine { from { stroke-dashoffset: 620; } to { stroke-dashoffset: 0; } }
+  .line-draw { stroke-dasharray: 620; animation: drawLine 760ms var(--ease) forwards; }
   @media (prefers-reduced-motion: reduce) {
-    .owl-eye, .live-dot, .line-draw { animation: none !important; }
+    .owl-eye, .anim-in, .line-draw { animation: none !important; }
   }
 
-  /* ===================== SECTION 1: FRAMELESS 3D GLOBE HERO ===================== */
-  .scene {
+  /* Architectural corner crosshair marks (+) */
+  .xhair { position: relative; }
+  .xhair::before, .xhair::after {
+    content: "+";
+    position: absolute;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px; line-height: 1;
+    color: var(--muted);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* ===================== TOP ARCHITECTURAL HEADER BAR ===================== */
+  .topbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--rail-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .owl-mark { width: 22px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .owl-mark svg { height: 24px; width: auto; display: block; }
+  .brand-word {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .brand-sep { color: var(--muted); font-size: 11px; }
+  .brand-meta { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
+  .top-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .t-group { display: inline-flex; align-items: center; gap: 2px; }
+  .t-btn {
+    border: none; background: transparent;
+    color: var(--muted);
+    font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 4px 7px;
+    position: relative;
+    transition: color 220ms var(--ease);
+  }
+  .t-btn:hover { color: var(--ink); }
+  .t-btn.on { color: var(--ink); }
+  .t-btn.on::after {
+    content: ""; position: absolute; left: 7px; right: 7px; bottom: 0;
+    height: 1.5px; background: var(--accent);
+  }
+  .t-bracket {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 4px 4px; transition: color 200ms var(--ease);
+  }
+  .t-bracket:hover { color: var(--ink); }
+  .t-bracket.on { color: var(--accent); }
+  .v-div { width: 1px; height: 13px; background: var(--line); }
+
+  /* ===================== INDEXED SCENARIO STRIP (NO PILLS!) ===================== */
+  .scenario-bar {
+    position: relative;
+    z-index: 9;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--rail-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    scrollbar-width: none;
+  }
+  .scenario-bar::-webkit-scrollbar { display: none; }
+  .sc-btn {
+    flex: 1 0 auto;
+    border: none;
+    border-right: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 16px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    text-align: left;
+    position: relative;
+    transition: background 240ms var(--ease), color 240ms var(--ease);
+  }
+  .sc-btn:last-child { border-right: none; }
+  .sc-btn:hover { background: var(--surface-hover); color: var(--ink); }
+  .sc-btn.on { color: var(--ink); background: var(--accent-dim); }
+  .sc-btn.on::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+  }
+  .sc-left { display: flex; align-items: baseline; gap: 8px; }
+  .sc-idx { font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; }
+  .sc-btn.on .sc-idx { color: var(--accent); }
+  .sc-name { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .sc-num { font-size: 11px; color: var(--ink-2); }
+  .sc-btn.on .sc-num { color: var(--accent); font-weight: 600; }
+
+  /* ===================== HERO: FULL-BLEED GLOBE + ARCHITECTURAL RIGHT RAIL ===================== */
+  .hero-stage {
     position: relative;
     width: 100%;
-    height: 710px;
-    min-height: 710px;
+    height: 620px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    border-bottom: 1px solid var(--line);
   }
   .globe-bg {
     position: absolute;
@@ -103,377 +205,397 @@
     z-index: 1;
     cursor: grab;
     touch-action: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
   }
   .globe-bg:active { cursor: grabbing; }
   #globe-canvas { width: 100%; height: 100%; display: block; }
 
-  .ui-layer {
-    position: relative;
+  /* Subtle editorial headline anchored cleanly bottom-left over open space */
+  .hero-title-block {
+    position: absolute;
+    left: 24px;
+    top: 22px;
     z-index: 3;
     pointer-events: none;
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 16px 18px 14px;
+    max-width: 340px;
+  }
+  .hero-kicker {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-2); margin-bottom: 6px;
+    text-shadow: 0 2px 14px var(--bg);
+  }
+  .hero-h1 {
+    font-size: clamp(28px, 3.1vw, 40px);
+    line-height: 0.98;
+    color: var(--ink);
+    text-shadow: 0 4px 24px var(--bg);
+  }
+  .hero-h1 em { font-style: italic; color: var(--accent); }
+
+  /* Right Architectural Rail — ZERO card boxes, ZERO blur bubbles, ONLY 1px hairline structure */
+  .rail {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 340px;
+    z-index: 5;
+    border-left: 1px solid var(--line);
+    background: var(--rail-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    flex: 1;
   }
-  .ui-layer button,
-  .ui-layer input,
-  .ui-layer .panel-float,
-  .ui-layer .top-bar,
-  .ui-layer .top-controls { pointer-events: auto; }
 
-  .top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 10px; flex-wrap: wrap;
+  /* Dossier header inside rail (pure typography, zero inner boxes!) */
+  .dos-top {
+    padding: 18px 20px 15px;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .owl {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: var(--qs-panel); backdrop-filter: blur(12px);
-    border: 1px solid var(--qs-border-strong);
-    display: flex; align-items: center; justify-content: center; padding: 5px; flex-shrink: 0;
+  .dos-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .owl svg { height: 22px; width: auto; display: block; }
-  .brand-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
-  .brand-sub { font-size: 11px; color: var(--qs-muted); }
+  .dos-tag {
+    font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .dos-clear {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 0; transition: color 180ms;
+  }
+  .dos-clear:hover { color: var(--ink); }
 
-  .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .seg {
-    display: inline-flex; background: var(--qs-panel); backdrop-filter: blur(12px);
-    border: 1px solid var(--qs-border); border-radius: 8px; padding: 2px; gap: 2px;
+  .dos-hero-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
   }
-  .seg-b {
-    border: none; background: transparent; color: var(--qs-muted);
-    font-size: 10.5px; font-weight: 500; padding: 4px 8px; border-radius: 6px; transition: all 140ms;
+  .dos-country {
+    font-size: 36px; line-height: 0.96; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .seg-b:hover { color: var(--qs-ink); }
-  .seg-b.on { background: var(--qs-amber); color: #090A0B; font-weight: 600; }
-  .st-btn {
-    border: none; background: transparent; color: var(--qs-muted);
-    font-size: 10.5px; font-weight: 500; padding: 4px 8px; border-radius: 6px; transition: all 140ms;
+  .dos-big-num {
+    font-size: 32px; font-weight: 500; line-height: 1; color: var(--accent);
+    letter-spacing: -0.03em; flex-shrink: 0;
   }
-  .st-btn:hover { color: var(--qs-ink); }
-  .st-btn.on { background: var(--qs-surface-2); color: var(--qs-ink); font-weight: 600; }
-  .pill-btn {
-    border: 1px solid var(--qs-border); background: var(--qs-panel); backdrop-filter: blur(12px);
-    color: var(--qs-muted); font-size: 10.5px; font-weight: 600;
-    padding: 5px 9px; border-radius: 8px; transition: all 140ms;
-  }
-  .pill-btn:hover { color: var(--qs-ink); border-color: var(--qs-border-strong); }
-  .pill-btn.on { color: var(--qs-amber); border-color: var(--qs-amber); background: var(--qs-amber-soft); }
 
-  .top-controls {
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    max-width: 68%;
+  /* Hairline specification ledger (Shift5 style — NOT 4 rounded boxes!) */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    gap: 10px;
   }
-  .p-chip {
-    border: 1px solid var(--qs-border); background: var(--qs-panel); backdrop-filter: blur(12px);
-    color: var(--qs-muted); font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
-    transition: all 150ms; display: inline-flex; align-items: center; gap: 5px;
-  }
-  .p-chip:hover { color: var(--qs-ink); border-color: var(--qs-border-strong); }
-  .p-chip.on { background: var(--qs-amber-soft); border-color: var(--qs-amber); color: var(--qs-ink); font-weight: 600; }
-  .p-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--qs-amber); }
+  .lg-cell { display: flex; flex-direction: column; gap: 2px; }
+  .lg-k { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .lg-v { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 
-  .main-row {
-    display: flex; justify-content: flex-end; align-items: flex-start;
-    flex: 1; pointer-events: none;
+  .spark-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   }
-  .panel-float {
-    width: 318px; flex-shrink: 0;
-    background: var(--qs-panel);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--qs-border-strong);
-    border-radius: 16px;
-    box-shadow: 0 22px 58px rgba(0, 0, 0, 0.42);
-    overflow: hidden; display: flex; flex-direction: column;
-  }
-  [data-theme="paper"] .panel-float { box-shadow: 0 18px 44px rgba(16, 56, 47, 0.14); }
+  .spark-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+  .sb-col { width: 6px; background: var(--ink-2); transition: height 360ms var(--ease), background 200ms; }
+  .sb-col:last-child { background: var(--accent); }
 
-  .dossier {
-    padding: 14px 16px 12px;
-    border-bottom: 1px solid var(--qs-border);
-    background: linear-gradient(170deg, var(--qs-amber-soft) 0%, transparent 58%);
-    display: flex; flex-direction: column; gap: 9px;
+  /* Flat architectural search & sort bar */
+  .rail-tools {
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column;
   }
-  .dos-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .dos-kicker { font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--qs-amber); }
-  .dos-name { font-size: 22px; font-weight: 500; line-height: 1.1; color: var(--qs-ink); margin-top: 2px; }
-  .dos-reset {
-    border: 1px solid var(--qs-border-strong); background: var(--qs-surface-2);
-    color: var(--qs-ink); font-size: 10px; font-weight: 600;
-    padding: 4px 8px; border-radius: 7px; flex-shrink: 0; transition: all 140ms;
+  .search-wrap {
+    display: flex; align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding: 0 20px;
   }
-  .dos-reset:hover { border-color: var(--qs-amber); color: var(--qs-amber); }
-
-  .dos-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .ds-box { padding: 8px 10px; border-radius: 9px; background: var(--qs-surface-2); border: 1px solid var(--qs-border); }
-  .ds-val { font-size: 16.5px; font-weight: 700; color: var(--qs-ink); line-height: 1.15; }
-  .ds-val.acc { color: var(--qs-amber); }
-  .ds-lbl { font-size: 9.5px; color: var(--qs-muted); margin-top: 2px; }
-
-  .mini-spark {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 6px 9px; border-radius: 8px;
-    background: var(--qs-surface-2); border: 1px solid var(--qs-border);
-    font-size: 10px; color: var(--qs-muted);
-  }
-  .spark-bars { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
-  .sb-col { width: 8px; border-radius: 2px 2px 0 0; background: var(--qs-amber); transition: height 280ms cubic-bezier(0.16,1,0.3,1); }
-
-  .list-tools {
-    padding: 10px 14px 8px; border-bottom: 1px solid var(--qs-border);
-    display: flex; flex-direction: column; gap: 7px;
-  }
+  .search-prefix { font-size: 10px; color: var(--muted); margin-right: 8px; }
   .search-in {
-    width: 100%; padding: 7px 10px; border-radius: 8px;
-    border: 1px solid var(--qs-border); background: var(--qs-surface-2);
-    color: var(--qs-ink); font-size: 12px;
+    width: 100%; border: none; background: transparent;
+    color: var(--ink); font-size: 11.5px; letter-spacing: 0.02em;
+    padding: 10px 0; outline: none;
   }
-  .search-in::placeholder { color: var(--qs-muted); }
-  .sort-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; color: var(--qs-muted); }
-  .sort-pills { display: inline-flex; gap: 4px; }
-  .sp-btn {
-    border: 1px solid var(--qs-border); background: transparent; color: var(--qs-muted);
-    font-size: 9.5px; font-weight: 600; padding: 3px 7px; border-radius: 5px;
-  }
-  .sp-btn.on { background: var(--qs-ink); color: var(--qs-bg); border-color: var(--qs-ink); }
-
-  .c-list {
-    height: 242px; overflow-y: auto; padding: 6px 8px 8px;
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .c-list::-webkit-scrollbar { width: 4px; }
-  .c-list::-webkit-scrollbar-thumb { background: var(--qs-border-strong); border-radius: 99px; }
-  .c-item {
-    display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 7px;
-    padding: 6px 8px; border-radius: 8px;
-    border: 1px solid transparent; background: transparent; color: var(--qs-ink);
-    text-align: left; width: 100%; transition: all 140ms ease;
-  }
-  .c-item:hover { background: var(--qs-surface-2); }
-  .c-item.sel { background: var(--qs-amber-soft); border-color: rgba(242,165,26,0.52); }
-  .ci-rank { font-size: 10px; color: var(--qs-muted); text-align: right; }
-  .ci-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .ci-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ci-bar { height: 3.5px; width: 100%; background: var(--qs-surface-3); border-radius: 99px; overflow: hidden; display: flex; }
-  .ci-gm { height: 100%; background: var(--qs-amber); }
-  .ci-m { height: 100%; background: var(--qs-blue); opacity: 0.78; }
-  .ci-num { font-size: 11.5px; font-weight: 700; color: var(--qs-ink); text-align: right; }
-  .ci-sub { font-size: 9px; color: var(--qs-muted); display: block; font-weight: 500; }
-
-  /* ===================== SECTION 2: ANALYTICS & COMPARE WORKBENCH ===================== */
-  .below {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 8px 18px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .wb-head {
+  .search-in::placeholder { color: var(--muted); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; }
+  .sort-strip {
     display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; flex-wrap: wrap;
+    padding: 7px 20px;
+    font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
   }
-  .wb-tabs {
-    display: inline-flex;
-    background: var(--qs-surface);
-    border: 1px solid var(--qs-border);
-    border-radius: 10px; padding: 3px; gap: 3px;
+  .sort-btns { display: inline-flex; gap: 10px; }
+  .sp-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 2px 0; position: relative; transition: color 180ms;
   }
-  .wb-tab {
-    border: none; background: transparent; color: var(--qs-muted);
-    font-size: 12.5px; font-weight: 500; padding: 7px 14px; border-radius: 7px; transition: all 150ms;
-  }
-  .wb-tab:hover { color: var(--qs-ink); }
-  .wb-tab.active { background: var(--qs-ink); color: var(--qs-bg); font-weight: 600; }
-  .verified-chip {
-    font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-    background: var(--qs-green-soft); color: var(--qs-green);
-    border: 1px solid rgba(22, 163, 109, 0.25);
-  }
+  .sp-btn:hover { color: var(--ink); }
+  .sp-btn.on { color: var(--accent); font-weight: 600; }
 
-  .card {
-    background: var(--qs-surface);
-    border: 1px solid var(--qs-border);
-    border-radius: 14px;
-    overflow: hidden;
+  /* Sharp indexed country list */
+  .c-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex; flex-direction: column;
   }
+  .c-list::-webkit-scrollbar { width: 3px; }
+  .c-list::-webkit-scrollbar-thumb { background: var(--line-strong); }
+
+  .c-item {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    width: 100%;
+    padding: 9px 20px;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    position: relative;
+    transition: background 180ms var(--ease);
+  }
+  .c-item:hover { background: var(--surface-hover); }
+  .c-item.sel { background: var(--accent-dim); }
+  .c-item.sel::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2.5px; background: var(--accent);
+  }
+  .ci-idx { font-size: 10px; color: var(--muted); }
+  .c-item.sel .ci-idx { color: var(--accent); }
+  .ci-mid { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ci-name { font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ci-rule { height: 2px; width: 100%; background: var(--line); display: flex; }
+  .ci-gm { height: 100%; background: var(--accent); transition: width 320ms var(--ease); }
+  .ci-m { height: 100%; background: var(--ink-2); opacity: 0.45; transition: width 320ms var(--ease); }
+  .ci-right { text-align: right; }
+  .ci-tot { font-size: 12px; font-weight: 600; color: var(--ink); display: block; line-height: 1.1; }
+  .ci-meta { font-size: 9.5px; color: var(--muted); }
+
+  /* ===================== SECTION 2: MODULAR HAIRLINE WORKBENCH ===================== */
+  .wb-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg);
+  }
+  .wb-nav {
+    display: flex; justify-content: space-between; align-items: stretch;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .wb-tabs { display: flex; }
+  .wb-tab {
+    border: none; border-right: 1px solid var(--line);
+    background: transparent; color: var(--muted);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 13px 22px; position: relative;
+    transition: color 220ms var(--ease), background 220ms var(--ease);
+  }
+  .wb-tab:hover { color: var(--ink); background: var(--surface-hover); }
+  .wb-tab.active { color: var(--ink); }
+  .wb-tab.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: var(--accent);
+  }
+  .wb-stamp {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 22px;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .wb-stamp b { color: var(--green); font-weight: 600; }
+
   .pane { display: none; }
   .pane.active { display: block; }
 
-  /* Fine-grained filter dock */
-  .dock {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px; padding: 16px 20px;
-    border-bottom: 1px solid var(--qs-border);
+  /* Architectural 4-column control strip (hairline dividers, sharp square sliders) */
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
   }
-  .ctrl { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-  .ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-  .ctrl-lbl { font-size: 11px; font-weight: 600; color: var(--qs-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .ctrl-val { font-size: 12px; font-weight: 600; color: var(--qs-amber); white-space: nowrap; }
-  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
-  .pbtn {
-    border: 1px solid var(--qs-border); background: var(--qs-surface-2); color: var(--qs-muted);
-    font-size: 11.5px; font-weight: 500; padding: 5px 9px; border-radius: 7px; transition: all 140ms;
+  .ctrl-cell {
+    padding: 16px 22px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 10px;
+    min-width: 0;
   }
-  .pbtn:hover { color: var(--qs-ink); border-color: var(--qs-border-strong); }
-  .pbtn.on { background: var(--qs-ink); color: var(--qs-bg); border-color: var(--qs-ink); font-weight: 600; }
+  .ctrl-cell:last-child { border-right: none; }
+  .c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .c-lbl { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .c-val { font-size: 11.5px; font-weight: 600; color: var(--accent); }
 
+  .seg-flat { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sf-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 3px 0; position: relative; transition: color 180ms;
+  }
+  .sf-btn:hover { color: var(--ink); }
+  .sf-btn.on { color: var(--ink); font-weight: 600; }
+  .sf-btn.on::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1.5px; background: var(--accent);
+  }
+
+  /* Technical rectangular range slider (Shift5 aesthetic) */
   input[type="range"] {
     -webkit-appearance: none; appearance: none;
-    width: 100%; height: 5px; border-radius: 999px;
-    background: var(--qs-surface-3); outline: none; cursor: pointer; margin-top: 4px;
+    width: 100%; height: 2px; background: var(--line-strong);
+    outline: none; cursor: pointer; margin: 7px 0 4px;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none;
-    width: 16px; height: 16px; border-radius: 50%;
-    background: var(--qs-amber); border: 2px solid var(--qs-surface);
-    box-shadow: 0 0 0 3px var(--qs-amber-soft), 0 2px 6px rgba(0,0,0,0.4);
-    cursor: pointer; transition: transform 130ms;
+    width: 8px; height: 16px; border-radius: 1px;
+    background: var(--accent); border: none; cursor: pointer;
+    transition: transform 140ms var(--ease);
   }
-  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
-  .ticks { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--qs-muted); }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scaleY(1.2); }
+  .ticks { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.04em; color: var(--muted); }
 
-  /* Funnel + Caveats grid */
-  .funnel-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; }
-  .fg-l { padding: 20px; border-right: 1px solid var(--qs-border); display: flex; flex-direction: column; gap: 14px; }
-  .fg-r { padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
-
-  .verdict { font-size: 20px; font-weight: 500; line-height: 1.24; color: var(--qs-ink); }
-  .verdict em { font-style: normal; color: var(--qs-amber); font-weight: 600; }
-  .verdict-sub { font-size: 12px; color: var(--qs-muted); margin-top: 4px; }
-
-  .funnel { display: flex; flex-direction: column; gap: 9px; }
-  .f-row { display: grid; grid-template-columns: 148px 1fr 70px; align-items: center; gap: 9px; font-size: 11.5px; }
-  .f-lbl { color: var(--qs-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .f-track { height: 11px; background: var(--qs-surface-2); border-radius: 4px; overflow: hidden; }
-  .f-bar { height: 100%; background: var(--qs-muted); opacity: 0.42; border-radius: 4px; transition: width 340ms cubic-bezier(0.16,1,0.3,1); }
-  .f-bar.hi { background: var(--qs-amber); opacity: 1; }
-  .f-bar.ok { background: var(--qs-green); opacity: 0.92; }
-  .f-num { text-align: right; color: var(--qs-ink); font-weight: 600; font-size: 11px; }
-
-  .mini-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .mk-box { padding: 11px 12px; border-radius: 10px; background: var(--qs-surface-2); border: 1px solid var(--qs-border); }
-  .mk-val { font-size: 19px; font-weight: 700; color: var(--qs-ink); line-height: 1.15; }
-  .mk-val.acc { color: var(--qs-amber); }
-  .mk-lbl { font-size: 10px; color: var(--qs-muted); margin-top: 3px; }
-
-  .caveat-box {
-    padding: 12px 14px; border-radius: 10px;
-    background: var(--qs-surface-2); border: 1px solid var(--qs-border);
-    font-size: 11.5px; color: var(--qs-muted); line-height: 1.5;
+  /* Funnel & Methodology split */
+  .funnel-split {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    border-bottom: 1px solid var(--line);
   }
-  .caveat-box b { color: var(--qs-ink); }
-
-  /* Compare 2 Countries Pane */
-  .pick-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; padding: 14px 20px;
-    border-bottom: 1px solid var(--qs-border);
+  .fs-l {
+    padding: 24px 22px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 18px;
   }
-  .pick-pair { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fs-r {
+    padding: 24px 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  }
+  .ed-verdict { font-size: 28px; line-height: 1.08; color: var(--ink); }
+  .ed-verdict em { font-style: italic; color: var(--accent); }
+  .ed-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; max-width: 520px; }
+
+  .funnel { display: flex; flex-direction: column; gap: 11px; }
+  .f-row { display: grid; grid-template-columns: 152px 1fr 68px; align-items: center; gap: 12px; }
+  .f-lbl { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .f-track { height: 6px; background: var(--line); position: relative; }
+  .f-bar { height: 100%; background: var(--ink-2); opacity: 0.45; transition: width 460ms var(--ease); }
+  .f-bar.hi { background: var(--accent); opacity: 1; }
+  .f-bar.ok { background: var(--green); opacity: 1; }
+  .f-num { text-align: right; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+
+  .stat-col {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line); padding-bottom: 16px; gap: 12px;
+  }
+  .sc-v { font-size: 24px; font-weight: 500; line-height: 1.1; color: var(--ink); }
+  .sc-v.acc { color: var(--accent); }
+  .sc-k { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .caveat { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .caveat b { color: var(--ink-2); font-weight: 500; }
+
+  /* Compare 2 Countries architectural layout */
+  .cmp-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+    padding: 14px 22px; border-bottom: 1px solid var(--line);
+  }
+  .cmp-pair { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .csel {
-    appearance: none; background: var(--qs-surface-2); color: var(--qs-ink);
-    border: 1px solid var(--qs-border); border-radius: 8px;
-    font-size: 12.5px; font-weight: 600; padding: 7px 28px 7px 12px; min-width: 162px;
+    appearance: none; background: transparent; color: var(--ink);
+    border: none; border-bottom: 1.5px solid var(--line-strong);
+    font-size: 13px; font-weight: 600; padding: 5px 24px 5px 0; min-width: 158px;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-position: calc(100% - 8px) 50%, calc(100% - 3px) 50%;
     background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
   }
-  .csel.a { border-color: var(--qs-amber); }
-  .csel.b { border-color: var(--qs-blue); }
+  .csel.a { border-bottom-color: var(--accent); }
+  .csel.b { border-bottom-color: var(--blue); }
+  .csel option { background: var(--surface); color: var(--ink); }
   .swap-btn {
-    width: 34px; height: 34px; border-radius: 8px;
-    border: 1px solid var(--qs-border); background: transparent; color: var(--qs-muted);
-    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color 180ms, color 180ms;
   }
-  .swap-btn:hover { border-color: var(--qs-amber); color: var(--qs-ink); }
-  .focus-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swap-btn:hover { border-color: var(--accent); color: var(--ink); }
+  .fly-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .fly-btn {
-    border: 1px solid var(--qs-border); background: var(--qs-surface-2); color: var(--qs-muted);
-    font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 7px; transition: all 140ms;
+    border: none; background: transparent; color: var(--muted);
+    font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 0; border-bottom: 1px solid transparent; transition: all 180ms;
   }
-  .fly-btn:hover { color: var(--qs-ink); border-color: var(--qs-amber); }
+  .fly-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .cmp-body { display: grid; grid-template-columns: 1fr 1fr; }
-  .cmp-left { padding: 20px; border-right: 1px solid var(--qs-border); display: flex; flex-direction: column; gap: 14px; }
-  .cmp-right { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .tbl th { text-align: right; font-size: 11.5px; font-weight: 600; padding: 0 0 8px 10px; color: var(--qs-muted); }
+  .cmp-split { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .cmp-l { padding: 24px 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+  .cmp-r { padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tbl th { text-align: right; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 0 10px 10px; color: var(--muted); font-weight: 500; }
   .tbl th:first-child { text-align: left; padding-left: 0; }
-  .tbl th.ca { color: var(--qs-amber); }
-  .tbl th.cb { color: var(--qs-blue); }
-  .tbl td { padding: 9px 0 9px 10px; border-top: 1px solid var(--qs-border); text-align: right; }
-  .tbl td:first-child { text-align: left; padding-left: 0; color: var(--qs-muted); }
-  .tbl td.b { font-weight: 700; color: var(--qs-ink); }
+  .tbl th.ca { color: var(--accent); }
+  .tbl th.cb { color: var(--blue); }
+  .tbl td { padding: 10px 0 10px 10px; border-top: 1px solid var(--line); text-align: right; color: var(--ink-2); }
+  .tbl td:first-child { text-align: left; padding-left: 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tbl td.b { font-weight: 600; color: var(--ink); }
 
-  .act-svg { width: 100%; height: 176px; display: block; }
-  .leg-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--qs-muted); }
-  .sw-s { width: 14px; height: 2.5px; background: var(--qs-amber); display: inline-block; vertical-align: middle; margin-right: 5px; }
-  .sw-d { width: 14px; height: 0; border-top: 2px dashed var(--qs-blue); display: inline-block; vertical-align: middle; margin-right: 5px; }
+  .act-svg { width: 100%; height: 180px; display: block; }
+  .leg-row { display: flex; gap: 18px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .sw-s { width: 16px; height: 2px; background: var(--accent); display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .sw-d { width: 16px; height: 0; border-top: 2px dashed var(--blue); display: inline-block; vertical-align: middle; margin-right: 6px; }
 
+  /* Architectural footer */
   .foot {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    font-size: 11px; color: var(--qs-muted); padding-top: 2px;
+    padding: 13px 22px;
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   }
 
+  /* Crisp sharp hover tooltip */
   .g-tip {
     position: fixed; z-index: 9999; pointer-events: none;
-    background: rgba(11, 13, 17, 0.94); border: 1px solid var(--qs-border-strong);
-    border-radius: 8px; padding: 6px 10px; font-size: 11px; color: #F0EEE9;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-    opacity: 0; transform: translateY(3px); transition: opacity 110ms, transform 110ms;
+    background: var(--bg); border: 1px solid var(--line-strong);
+    padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink); opacity: 0; transform: translateY(3px);
+    transition: opacity 110ms, transform 110ms;
   }
-  [data-theme="paper"] .g-tip { background: rgba(250, 247, 240, 0.96); color: #10382F; }
   .g-tip.show { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 820px) {
-    .top-controls { max-width: 100%; }
-    .panel-float { width: 274px; }
-    .dos-name { font-size: 19px; }
-    .ds-val { font-size: 15px; }
-    .dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .funnel-grid, .cmp-body { grid-template-columns: 1fr; }
-    .fg-l, .cmp-left { border-right: none; border-bottom: 1px solid var(--qs-border); }
+  @media (max-width: 860px) {
+    .sc-btn { padding: 9px 10px; gap: 6px; }
+    .sc-name { font-size: 10px; }
+    .sc-num { font-size: 10px; }
+    .rail { width: 292px; }
+    .hero-title-block { max-width: 260px; }
+    .ctrl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ctrl-cell:nth-child(2) { border-right: none; }
+    .ctrl-cell:nth-child(1), .ctrl-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .funnel-split, .cmp-split { grid-template-columns: 1fr; }
+    .fs-l, .cmp-l { border-right: none; border-bottom: 1px solid var(--line); }
   }
-  @media (max-width: 600px) {
-    .scene { height: 850px; min-height: 850px; }
-    .main-row { align-items: flex-end; }
-    .panel-float { width: 100%; }
-    .c-list { height: 196px; }
-    .dock { grid-template-columns: 1fr; padding: 14px; }
-    .mini-kpis { grid-template-columns: 1fr 1fr; }
-    .f-row { grid-template-columns: 120px 1fr 56px; }
-    .csel { min-width: 124px; font-size: 12px; }
+  @media (max-width: 620px) {
+    .hero-stage { height: 790px; }
+    .hero-title-block { top: 14px; left: 16px; }
+    .rail {
+      position: absolute; top: auto; left: 0; right: 0; bottom: 0;
+      width: 100%; height: 420px;
+      border-left: none; border-top: 1px solid var(--line);
+    }
+    .topbar { padding: 11px 14px; }
+    .ctrl-grid { grid-template-columns: 1fr; }
+    .ctrl-cell { border-right: none; border-bottom: 1px solid var(--line); }
+    .ctrl-cell:last-child { border-bottom: none; }
+    .f-row { grid-template-columns: 140px 1fr 48px; }
   }
 
 
-  body { background: var(--qs-bg); transition: background 240ms ease, color 220ms ease; }
-  .scene { height: 740px; min-height: 740px; }
-  .ui-layer { padding: 20px 26px 16px; }
-  .below { padding: 12px 26px 40px; }
+  body { background: var(--bg); transition: background 240ms var(--ease), color 240ms var(--ease); }
+  .shell { max-width: 1360px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .hero-stage { height: 670px; }
 
   </style>
 </head>
 <body>
 
-<section class="scene" id="scene">
-  <div class="globe-bg" id="globe-bg">
-    <canvas id="globe-canvas"></canvas>
-  </div>
-
-  <div class="ui-layer">
-    <header class="top-bar">
-      <div class="brand">
-        <div class="owl" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30.10 33.88" fill="none">
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="owl-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30.10 33.88" fill="none">
   <g transform="translate(-49.812, -18.948)">
     <path d="M 53.832031 41.3125 L 56.730469 38.789062 L 62.890625 43.910156 L 65.269531 50.519531 L 61.40625 48.960938 L 57.398438 46.0625 L 55.167969 43.390625 Z M 53.832031 41.3125" fill="#434344" fill-rule="nonzero"/>
     <path d="M 53.832031 41.3125 L 59.921875 45.988281 L 61.40625 48.960938 L 57.472656 46.140625 L 55.242188 43.464844 Z M 53.832031 41.3125" fill="#565657" fill-rule="nonzero"/>
@@ -514,192 +636,183 @@
     <path d="M 72.992188 39.679688 L 74.625 37.597656 L 76.035156 38.714844 L 74.996094 40.199219 L 75.441406 43.761719 L 74.476562 40.71875 Z M 72.992188 39.679688" fill="#B9B9BB" fill-rule="nonzero"/>
   </g>
 </svg></div>
-        <div>
-          <div class="brand-title"><span class="live-dot"></span>QuantScout · Kaggle Talent Census</div>
-          <div class="brand-sub" id="t-sub">2 804 Kaggle Masters и Grandmasters · 30.09.2026</div>
+      <span class="brand-word">QuantScout</span>
+      <span class="brand-sep mono">/</span>
+      <span class="brand-meta mono" id="t-sub">KAGGLE CENSUS · 2,804</span>
+    </div>
+
+    <div class="top-actions mono">
+      <div class="t-group" role="group" aria-label="Coloring metric">
+        <button class="t-btn on" data-metric="pool" id="mm-pool">Pool</button>
+        <button class="t-btn" data-metric="gm" id="mm-gm">GM</button>
+        <button class="t-btn" data-metric="noli" id="mm-noli">Off-Radar</button>
+      </div>
+      <span class="v-div"></span>
+      <button class="t-bracket on" id="btn-spin">[ SPIN ]</button>
+      <span class="v-div"></span>
+      <div class="t-group">
+        <button class="t-btn" data-lang="ru">RU</button>
+        <button class="t-btn" data-lang="en">EN</button>
+      </div>
+      <span class="v-div"></span>
+      <button class="t-bracket" id="theme-btn">[ PAPER ]</button>
+    </div>
+  </header>
+
+  <nav class="scenario-bar mono" aria-label="Preset filters">
+    <button class="sc-btn on" data-preset="act90"><span class="sc-left"><span class="sc-idx">01</span><span class="sc-name" id="pr-act90">Active ≤90d</span></span><span class="sc-num">1,314</span></button>
+    <button class="sc-btn" data-preset="post601"><span class="sc-left"><span class="sc-idx">02</span><span class="sc-name" id="pr-601">≤90d + LinkedIn</span></span><span class="sc-num">601</span></button>
+    <button class="sc-btn" data-preset="offradar"><span class="sc-left"><span class="sc-idx">03</span><span class="sc-name" id="pr-off">Off-Radar</span></span><span class="sc-num">713</span></button>
+    <button class="sc-btn" data-preset="gm"><span class="sc-left"><span class="sc-idx">04</span><span class="sc-name" id="pr-gm">Grandmasters</span></span><span class="sc-num">408</span></button>
+    <button class="sc-btn" data-preset="all"><span class="sc-left"><span class="sc-idx">05</span><span class="sc-name" id="pr-all">Full Pool</span></span><span class="sc-num">2,804</span></button>
+  </nav>
+
+  <section class="hero-stage" id="scene">
+    <div class="globe-bg" id="globe-bg">
+      <canvas id="globe-canvas"></canvas>
+    </div>
+
+    <div class="hero-title-block anim-in">
+      <div class="hero-kicker mono" id="t-kicker">09.30.2026 · GLOBAL SNAPSHOT</div>
+      <h1 class="hero-h1 editorial" id="t-h1">Where the <em>2,804</em> Kaggle Masters actually are</h1>
+    </div>
+
+    <aside class="rail anim-in anim-d1">
+      <div class="dos-top">
+        <div class="dos-bar mono">
+          <span class="dos-tag" id="dos-kicker">// GLOBAL INDEX</span>
+          <button class="dos-clear" id="dos-reset" style="display:none">[ × GLOBAL ]</button>
+        </div>
+
+        <div class="dos-hero-row">
+          <h2 class="dos-country editorial" id="dos-name">Global Pool</h2>
+          <span class="dos-big-num mono" id="d-tot">1,314</span>
+        </div>
+
+        <div class="ledger mono">
+          <div class="lg-cell"><span class="lg-k">Grandmasters</span><span class="lg-v" id="d-gm">267</span></div>
+          <div class="lg-cell"><span class="lg-k" id="dl-act">Active ≤90d</span><span class="lg-v" id="d-act">46.9%</span></div>
+          <div class="lg-cell"><span class="lg-k" id="dl-noli">Off-Radar</span><span class="lg-v" id="d-noli">54.3%</span></div>
+        </div>
+
+        <div class="spark-line mono">
+          <span id="d-spark-lbl">7D→1Y · GOLD: <b style="color:var(--ink)">4,277</b></span>
+          <div class="spark-bars" id="d-spark"></div>
         </div>
       </div>
 
-      <div class="top-right">
-        <div class="seg" role="group" aria-label="Coloring metric">
-          <button class="seg-b on" data-metric="pool" id="mm-pool">Пул</button>
-          <button class="seg-b" data-metric="gm" id="mm-gm">GM</button>
-          <button class="seg-b" data-metric="noli" id="mm-noli">Off-Radar</button>
+      <div class="rail-tools">
+        <div class="search-wrap">
+          <span class="search-prefix mono">/</span>
+          <input class="search-in mono" id="c-search" type="search" placeholder="FILTER TERRITORY..." autocomplete="off"/>
         </div>
-        <button class="pill-btn mono" id="btn-spin">↻ Spin</button>
-        <div class="seg">
-          <button class="st-btn mono" data-lang="ru">RU</button>
-          <button class="st-btn mono" data-lang="en">EN</button>
+        <div class="sort-strip mono">
+          <span id="t-ccount">63 TERRITORIES</span>
+          <div class="sort-btns">
+            <button class="sp-btn on" data-sort="tot" id="so-tot">Pool</button>
+            <button class="sp-btn" data-sort="gm" id="so-gm">GM</button>
+            <button class="sp-btn" data-sort="noli" id="so-noli">No-LI%</button>
+          </div>
         </div>
-        <button class="pill-btn mono" id="theme-btn">1D Paper</button>
       </div>
-    </header>
 
-    <div class="top-controls">
-      <button class="p-chip on" data-preset="act90"><span class="p-dot"></span><span id="pr-act90">Активны ≤90д (1 314)</span></button>
-      <button class="p-chip" data-preset="post601"><span class="p-dot"></span><span id="pr-601">≤90д + LinkedIn (601)</span></button>
-      <button class="p-chip" data-preset="offradar"><span class="p-dot"></span><span id="pr-off">Без LinkedIn (713)</span></button>
-      <button class="p-chip" data-preset="gm"><span class="p-dot"></span><span id="pr-gm">Grandmasters (408)</span></button>
-      <button class="p-chip" data-preset="all"><span class="p-dot"></span><span id="pr-all">Все (2 804)</span></button>
+      <div class="c-list" id="c-list" role="listbox" aria-label="Countries"></div>
+    </aside>
+  </section>
+
+  <section class="wb-section anim-in anim-d2">
+    <div class="wb-nav">
+      <nav class="wb-tabs mono" role="tablist">
+        <button class="wb-tab active" role="tab" aria-selected="true" data-tab="funnel" id="t-wtab1">01 // Filters &amp; Funnel</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-tab="compare" id="t-wtab2">02 // Compare 2 Countries</button>
+      </nav>
+      <div class="wb-stamp mono"><span>SOURCE: KAGGLE XLSX</span><span>·</span><b>N = 2,804 VERIFIED</b></div>
     </div>
 
-    <div class="main-row">
-      <aside class="panel-float">
-        <div class="dossier">
-          <div class="dos-head">
-            <div>
-              <div class="dos-kicker mono" id="dos-kicker">ФОКУС НА СТРАНЕ</div>
-              <h2 class="dos-name serif" id="dos-name">Япония</h2>
-            </div>
-            <button class="dos-reset mono" id="dos-reset">× Все</button>
-          </div>
-
-          <div class="dos-stats mono">
-            <div class="ds-box">
-              <div class="ds-val acc" id="d-tot">296</div>
-              <div class="ds-lbl" id="dl-tot">в фильтре</div>
-            </div>
-            <div class="ds-box">
-              <div class="ds-val" id="d-gm">70 / 90</div>
-              <div class="ds-lbl">Grandmasters</div>
-            </div>
-            <div class="ds-box">
-              <div class="ds-val" id="d-act">69.2%</div>
-              <div class="ds-lbl" id="dl-act">активны ≤90д</div>
-            </div>
-            <div class="ds-box">
-              <div class="ds-val" id="d-noli">69.9%</div>
-              <div class="ds-lbl" id="dl-noli">без LinkedIn</div>
-            </div>
-          </div>
-
-          <div class="mini-spark mono">
-            <span id="d-spark-lbl">7д→1г · Золото: <b style="color:var(--qs-ink)">955</b></span>
-            <div class="spark-bars" id="d-spark"></div>
-          </div>
-        </div>
-
-        <div class="list-tools">
-          <input class="search-in" id="c-search" type="search" placeholder="Поиск страны..." autocomplete="off"/>
-          <div class="sort-row mono">
-            <span id="t-ccount">63 страны</span>
-            <div class="sort-pills">
-              <button class="sp-btn on" data-sort="tot" id="so-tot">Пул</button>
-              <button class="sp-btn" data-sort="gm" id="so-gm">GM</button>
-              <button class="sp-btn" data-sort="noli" id="so-noli">No-LI%</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="c-list" id="c-list" role="listbox" aria-label="Countries"></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="below">
-  <div class="wb-head">
-    <nav class="wb-tabs" role="tablist">
-      <button class="wb-tab active" role="tab" aria-selected="true" data-tab="funnel" id="t-wtab1">Фильтры и воронка (2 804 → 601)</button>
-      <button class="wb-tab" role="tab" aria-selected="false" data-tab="compare" id="t-wtab2">Сравнить 2 страны (и СНГ)</button>
-    </nav>
-    <span class="verified-chip mono">100% real XLSX · N=2,804</span>
-  </div>
-
-  <div class="card">
     <!-- TAB 1: FINE FILTERS + SOURCING FUNNEL -->
     <div class="pane active" id="pane-funnel">
-      <div class="dock">
-        <div class="ctrl">
-          <div class="ctrl-head"><span class="ctrl-lbl" id="t-tier">Титул</span></div>
-          <div class="pills" id="tier-pills">
-            <button class="pbtn on" data-tier="all" id="tb-all">Все</button>
-            <button class="pbtn" data-tier="gm" id="tb-gm">GM (408)</button>
-            <button class="pbtn" data-tier="m" id="tb-m">Masters</button>
+      <div class="ctrl-grid">
+        <div class="ctrl-cell">
+          <div class="c-head"><span class="c-lbl mono" id="t-tier">Tier</span></div>
+          <div class="seg-flat mono" id="tier-pills">
+            <button class="sf-btn on" data-tier="all" id="tb-all">All</button>
+            <button class="sf-btn" data-tier="gm" id="tb-gm">GM · 408</button>
+            <button class="sf-btn" data-tier="m" id="tb-m">Masters</button>
           </div>
         </div>
 
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label class="ctrl-lbl" for="sl-days" id="t-days">Активность</label>
-            <span class="ctrl-val mono" id="v-days">≤ 90д</span>
+        <div class="ctrl-cell">
+          <div class="c-head">
+            <label class="c-lbl mono" for="sl-days" id="t-days">Activity Window</label>
+            <span class="c-val mono" id="v-days">≤ 90d</span>
           </div>
           <input type="range" id="sl-days" min="0" max="5" step="1" value="2"/>
           <div class="ticks mono" id="day-ticks"><span>7d</span><span>30d</span><span>90d</span><span>180d</span><span>1y</span><span>All</span></div>
         </div>
 
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label class="ctrl-lbl" for="sl-gold" id="t-gold">Золото</label>
-            <span class="ctrl-val mono" id="v-gold">0+</span>
+        <div class="ctrl-cell">
+          <div class="c-head">
+            <label class="c-lbl mono" for="sl-gold" id="t-gold">Min Gold Medals</label>
+            <span class="c-val mono" id="v-gold">0+</span>
           </div>
           <input type="range" id="sl-gold" min="0" max="10" step="1" value="0"/>
           <div class="ticks mono"><span>0</span><span>2</span><span>5</span><span>8</span><span>10+</span></div>
         </div>
 
-        <div class="ctrl">
-          <div class="ctrl-head"><span class="ctrl-lbl" id="t-li">LinkedIn</span></div>
-          <div class="pills" id="li-pills">
-            <button class="pbtn on" data-li="all" id="lb-all">Все</button>
-            <button class="pbtn" data-li="yes" id="lb-yes">Есть</button>
-            <button class="pbtn" data-li="no" id="lb-no">Нет</button>
+        <div class="ctrl-cell">
+          <div class="c-head"><span class="c-lbl mono" id="t-li">LinkedIn</span></div>
+          <div class="seg-flat mono" id="li-pills">
+            <button class="sf-btn on" data-li="all" id="lb-all">All</button>
+            <button class="sf-btn" data-li="yes" id="lb-yes">Listed</button>
+            <button class="sf-btn" data-li="no" id="lb-no">Off-Radar</button>
           </div>
         </div>
       </div>
 
-      <div class="funnel-grid">
-        <div class="fg-l">
+      <div class="funnel-split">
+        <div class="fs-l">
           <div>
-            <h3 class="verdict serif" id="ex-verdict"></h3>
-            <p class="verdict-sub" id="ex-sub"></p>
+            <h3 class="ed-verdict editorial" id="ex-verdict"></h3>
+            <p class="ed-sub" id="ex-sub"></p>
           </div>
           <div class="funnel" id="funnel"></div>
         </div>
 
-        <div class="fg-r">
-          <div class="mini-kpis mono">
-            <div class="mk-box">
-              <div class="mk-val acc" id="fk-pool">1 314</div>
-              <div class="mk-lbl" id="fkl-pool">в выборке</div>
-            </div>
-            <div class="mk-box">
-              <div class="mk-val" id="fk-noli">54.3%</div>
-              <div class="mk-lbl" id="fkl-noli">без LinkedIn</div>
-            </div>
-            <div class="mk-box">
-              <div class="mk-val" id="fk-gold">4 277</div>
-              <div class="mk-lbl" id="fkl-gold">золота</div>
-            </div>
+        <div class="fs-r">
+          <div class="stat-col mono">
+            <div><div class="sc-v acc" id="fk-pool">1,314</div><div class="sc-k" id="fkl-pool">Matching</div></div>
+            <div><div class="sc-v" id="fk-noli">54.3%</div><div class="sc-k" id="fkl-noli">Off-Radar</div></div>
+            <div><div class="sc-v" id="fk-gold">4,277</div><div class="sc-k" id="fkl-gold">Gold Medals</div></div>
           </div>
-          <div class="caveat-box" id="unk-caveat"></div>
+          <div class="caveat" id="unk-caveat"></div>
         </div>
       </div>
     </div>
 
     <!-- TAB 2: COMPARE 2 COUNTRIES (& CIS) -->
     <div class="pane" id="pane-compare">
-      <div class="pick-bar">
-        <div class="pick-pair">
+      <div class="cmp-bar">
+        <div class="cmp-pair">
           <select class="csel a" id="sel-a" aria-label="Country A"></select>
-          <button class="swap-btn" id="btn-swap" aria-label="Swap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h10M10 2l3 3-3 3M13 11H3M6 8l-3 3 3 3"/></svg></button>
+          <button class="swap-btn" id="btn-swap" aria-label="Swap">⇄</button>
           <select class="csel b" id="sel-b" aria-label="Country B"></select>
         </div>
-        <div class="focus-links">
-          <button class="fly-btn mono" id="fly-a">↗ Globe: A</button>
-          <button class="fly-btn mono" id="fly-b">↗ Globe: B</button>
+        <div class="fly-row mono">
+          <button class="fly-btn" id="fly-a">↗ Focus Globe: A</button>
+          <button class="fly-btn" id="fly-b">↗ Focus Globe: B</button>
         </div>
       </div>
 
-      <div class="cmp-body">
-        <div class="cmp-left">
+      <div class="cmp-split">
+        <div class="cmp-l">
           <div>
-            <h3 class="verdict serif" id="cmp-verdict"></h3>
-            <p class="verdict-sub" id="cmp-sub"></p>
+            <h3 class="ed-verdict editorial" id="cmp-verdict"></h3>
+            <p class="ed-sub" id="cmp-sub"></p>
           </div>
           <table class="tbl mono">
             <thead>
               <tr>
-                <th id="th-m">Показатель (30.09.2026)</th>
+                <th id="th-m">Metric · 09.30.2026</th>
                 <th class="ca" id="th-ca">Japan</th>
                 <th class="cb" id="th-cb">United States</th>
               </tr>
@@ -708,27 +821,27 @@
           </table>
         </div>
 
-        <div class="cmp-right">
+        <div class="cmp-r">
           <div>
-            <div style="font-size:13.5px;font-weight:600;color:var(--qs-ink)" id="t-act-title">Кривая активности по горизонтам</div>
-            <div class="verdict-sub" id="t-act-sub">Доля профилей страны, активных на Kaggle за N дней</div>
+            <div class="c-lbl mono" id="t-act-title">Activity Curve by Horizon</div>
+            <p class="ed-sub" id="t-act-sub" style="margin-top:4px">Share of profiles active on Kaggle within the last N days</p>
           </div>
-          <svg class="act-svg" id="act-svg" viewBox="0 0 380 176" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg class="act-svg" id="act-svg" viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="leg-row mono">
             <span><span class="sw-s"></span><b id="lg-ca">Japan</b></span>
             <span><span class="sw-d"></span><b id="lg-cb">United States</b></span>
           </div>
-          <p class="verdict-sub" id="cmp-caveat"></p>
+          <p class="caveat" id="cmp-caveat"></p>
         </div>
       </div>
     </div>
-  </div>
 
-  <footer class="foot">
-    <span id="t-foot">Источник: обезличенный срез Kaggle Competition Masters &amp; Grandmasters (N = 2 804, 30.09.2026). Без персональных данных.</span>
-    <span class="mono">QuantScout · Talent Intelligence</span>
-  </footer>
-</section>
+    <footer class="foot mono">
+      <span id="t-foot">ANONYMIZED KAGGLE COMPETITION MASTERS &amp; GRANDMASTERS SNAPSHOT · 09.30.2026 · ZERO PII</span>
+      <span>QUANTSCOUT // TALENT INTELLIGENCE</span>
+    </footer>
+  </section>
+</div>
 
 <div class="g-tip mono" id="g-tip"></div>
 
@@ -808,16 +921,48 @@ for (let lon = -180; lon < 180; lon += 30) {
   GRAT_LINES.push(line);
 }
 
-const autoRu = typeof navigator !== "undefined" && (navigator.language || "").toLowerCase().startsWith("ru");
+// Shift5 / FromEarth signature kinetic text-scramble decode!
+const GLYPHS = "0123456789/·—";
+const scrambleTimers = {};
+function scrambleText(el, finalText, isNumeric=false) {
+  if (!el) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || el.dataset.lastVal === finalText) {
+    el.textContent = finalText;
+    el.dataset.lastVal = finalText;
+    return;
+  }
+  el.dataset.lastVal = finalText;
+  if (scrambleTimers[el.id]) cancelAnimationFrame(scrambleTimers[el.id]);
+  const start = performance.now();
+  const dur = isNumeric ? 240 : 280;
+  const chars = isNumeric ? "0123456789" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  function tick(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const settled = Math.floor(p * finalText.length);
+    let out = "";
+    for (let i = 0; i < finalText.length; i++) {
+      const ch = finalText[i];
+      if (i < settled || ch === " " || ch === "," || ch === "." || ch === "%" || ch === "/" || ch === "·") {
+        out += ch;
+      } else {
+        out += chars[(Math.floor(now / 28) + i * 7) % chars.length];
+      }
+    }
+    el.textContent = out;
+    if (p < 1) scrambleTimers[el.id] = requestAnimationFrame(tick);
+    else el.textContent = finalText;
+  }
+  scrambleTimers[el.id] = requestAnimationFrame(tick);
+}
 
-let W = 900, H = 710, DPR = 1, CX = 240, CY = 560, R = 440, GOAL_X = 260, GOAL_Y = 330;
+const autoRu = typeof navigator !== "undefined" && (navigator.language || "").toLowerCase().startsWith("ru");
+let W = 900, H = 640, DPR = 1, CX = 240, CY = 500, R = 420, GOAL_X = 260, GOAL_Y = 330;
 
 function targetForCountry(lon, lat) {
   const nx = Math.max(-0.45, Math.min(0.45, (GOAL_X - CX) / Math.max(100, R)));
   const ny = Math.max(-0.55, Math.min(0.55, (CY - GOAL_Y) / Math.max(100, R)));
-  const lonOff = Math.asin(nx) / DEG;
-  const latOff = Math.asin(ny) / DEG;
-  return [lon - lonOff, Math.max(-68, Math.min(68, lat - latOff))];
+  return [lon - Math.asin(nx) / DEG, Math.max(-68, Math.min(68, lat - Math.asin(ny) / DEG))];
 }
 
 let S = {
@@ -837,9 +982,9 @@ let S = {
   cmpA: "Japan",
   cmpB: "United States",
   autoSpin: true,
-  rotLon: 85,
+  rotLon: 88,
   rotLat: 14,
-  targetLon: 85,
+  targetLon: 88,
   targetLat: 14,
   animatingToTarget: false,
   velLon: 0,
@@ -850,7 +995,7 @@ function cLabel(c) {
   if (!c) return S.lang === "ru" ? "Весь мир" : "Global Pool";
   const nc = normC(c);
   if (S.lang === "ru") return C_RU[nc] || nc;
-  return nc === "CIS_CLUSTER" ? "CIS + UA/GE (6 countries)" : nc;
+  return nc === "CIS_CLUSTER" ? "CIS + UA/GE (6)" : nc;
 }
 function fmtN(n) { return Math.round(n).toLocaleString(S.lang === "ru" ? "ru-RU" : "en-US"); }
 function pctNum(a, b) { return b ? (a * 100 / b) : 0; }
@@ -875,22 +1020,17 @@ function countrySlice(key) {
   return DATA.filter(r => normC(COUNTRIES[r[1]]) === key);
 }
 
-let CUR_BY_C = {};
-let CUR_POOL_GLOBAL = [];
-let UNK_COUNT = 0;
-let MAX_VAL = 1;
+let CUR_BY_C = {}, CUR_POOL_GLOBAL = [], UNK_COUNT = 0, MAX_VAL = 1;
 
 function computeFiltered() {
   CUR_POOL_GLOBAL = filterPool(true);
-  CUR_BY_C = {};
-  UNK_COUNT = 0;
+  CUR_BY_C = {}; UNK_COUNT = 0;
   CUR_POOL_GLOBAL.forEach(r => {
     const c = normC(COUNTRIES[r[1]]);
     if (c === "Unknown") { UNK_COUNT++; return; }
     if (!CUR_BY_C[c]) CUR_BY_C[c] = { tot:0, gm:0, m:0, noli:0, gold:0 };
     const s = CUR_BY_C[c];
-    s.tot++;
-    if (r[0]===1) s.gm++; else s.m++;
+    s.tot++; if (r[0]===1) s.gm++; else s.m++;
     if (r[6]===0) s.noli++;
     s.gold += r[3];
   });
@@ -907,21 +1047,18 @@ function focusCountry(key, animate=true, scrollTop=false) {
     const [lon, lat] = CENTER_LL[key];
     const [tLon, tLat] = targetForCountry(lon, lat);
     S.targetLon = tLon; S.targetLat = tLat;
-    S.autoSpin = false;
-    S.velLon = 0; S.velLat = 0;
+    S.autoSpin = false; S.velLon = 0; S.velLat = 0;
     if (animate) S.animatingToTarget = true;
     else { S.rotLon = tLon; S.rotLat = tLat; S.animatingToTarget = false; }
   } else {
-    S.autoSpin = true;
-    S.animatingToTarget = false;
+    S.autoSpin = true; S.animatingToTarget = false;
   }
   if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
   updateUI();
 }
 
 function applyPreset(name) {
-  S.preset = name;
-  S.minGold = 0;
+  S.preset = name; S.minGold = 0;
   if (name === "act90") { S.tier = "all"; S.dayIdx = 2; S.liMode = "all"; S.metric = "pool"; }
   else if (name === "post601") { S.tier = "all"; S.dayIdx = 2; S.liMode = "yes"; S.metric = "pool"; }
   else if (name === "offradar") { S.tier = "all"; S.dayIdx = 2; S.liMode = "no"; S.metric = "noli"; }
@@ -931,14 +1068,10 @@ function applyPreset(name) {
 }
 
 function angleDiff(target, current) { return ((target - current + 540) % 360) - 180; }
-
 function rotatePt(p, cosLon, sinLon, cosLat, sinLat) {
   const x1 = p[0] * cosLon - p[2] * sinLon;
   const z1 = p[0] * sinLon + p[2] * cosLon;
-  const y1 = p[1];
-  const y2 = y1 * cosLat - z1 * sinLat;
-  const z2 = y1 * sinLat + z1 * cosLat;
-  return [x1, y2, z2];
+  return [x1, p[1] * cosLat - z1 * sinLat, p[1] * sinLat + z1 * cosLat];
 }
 
 function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat) {
@@ -955,8 +1088,7 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
   if (!anyHid) {
     ctx.moveTo(cx + pts[0][0] * R, cy - pts[0][1] * R);
     for (let i = 1; i < n; i++) ctx.lineTo(cx + pts[i][0] * R, cy - pts[i][1] * R);
-    ctx.closePath();
-    return true;
+    ctx.closePath(); return true;
   }
   const out = [];
   for (let i = 0; i < n - 1; i++) {
@@ -965,11 +1097,9 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
     if (av) out.push([a[0], a[1], false]);
     if (av !== bv) {
       const t = a[2] / (a[2] - b[2]);
-      let ix = a[0] + (b[0] - a[0]) * t;
-      let iy = a[1] + (b[1] - a[1]) * t;
+      let ix = a[0] + (b[0] - a[0]) * t, iy = a[1] + (b[1] - a[1]) * t;
       const len = Math.hypot(ix, iy) || 1;
-      ix /= len; iy /= len;
-      out.push([ix, iy, true]);
+      out.push([ix/len, iy/len, true]);
     }
   }
   if (out.length < 3) return false;
@@ -977,47 +1107,38 @@ function drawClippedRing(ctx, ring3D, cx, cy, R, cosLon, sinLon, cosLat, sinLat)
   for (let i = 1; i < out.length; i++) {
     const prev = out[i-1], cur = out[i];
     if (prev[2] && cur[2]) {
-      const a1 = Math.atan2(-prev[1], prev[0]);
-      const a2 = Math.atan2(-cur[1], cur[0]);
-      let da = a2 - a1;
-      while (da > Math.PI) da -= 2 * Math.PI;
-      while (da < -Math.PI) da += 2 * Math.PI;
+      const a1 = Math.atan2(-prev[1], prev[0]), a2 = Math.atan2(-cur[1], cur[0]);
+      let da = a2 - a1; while (da > Math.PI) da -= 2*Math.PI; while (da < -Math.PI) da += 2*Math.PI;
       ctx.arc(cx, cy, R, a1, a2, da < 0);
-    } else {
-      ctx.lineTo(cx + cur[0] * R, cy - cur[1] * R);
-    }
+    } else ctx.lineTo(cx + cur[0] * R, cy - cur[1] * R);
   }
   const last = out[out.length - 1], first = out[0];
   if (last[2] && first[2]) {
-    const a1 = Math.atan2(-last[1], last[0]);
-    const a2 = Math.atan2(-first[1], first[0]);
-    let da = a2 - a1;
-    while (da > Math.PI) da -= 2 * Math.PI;
-    while (da < -Math.PI) da += 2 * Math.PI;
+    const a1 = Math.atan2(-last[1], last[0]), a2 = Math.atan2(-first[1], first[0]);
+    let da = a2 - a1; while (da > Math.PI) da -= 2*Math.PI; while (da < -Math.PI) da += 2*Math.PI;
     ctx.arc(cx, cy, R, a1, a2, da < 0);
   }
-  ctx.closePath();
-  return true;
+  ctx.closePath(); return true;
 }
 
 function paletteColors() {
   if (S.theme === "paper") {
     return {
-      ocean1: "#EFE9DA", ocean2: "#DCD3BE", rim: "rgba(184,107,27,0.32)",
-      grat: "rgba(16,56,47,0.08)", land: "#D3C9B4", stroke: "rgba(16,56,47,0.22)",
-      selFill: "#B86B1B", selStroke: "#10382F", hovStroke: "#10382F",
-      amber: ["#E4D2B0","#D7B57E","#CA944B","#BD7A29","#A55810"],
+      ocean1: "#ECE5D5", ocean2: "#DDD4C1",
+      grat: "rgba(16,43,36,0.085)", land: "#D3C9B4", stroke: "rgba(16,43,36,0.22)",
+      selFill: "#B56213", selStroke: "#102B24", hovStroke: "#102B24",
+      amber: ["#E3D0AD","#D5B27A","#C79047","#BC7625","#A5550E"],
       green: ["#C7DDD2","#94C3AF","#5DA487","#298562","#106646"],
-      dot: "#B86B1B", dotGreen: "#137A55", labelBg: "rgba(250,247,240,0.92)", labelInk: "#10382F"
+      dot: "#B56213", dotGreen: "#127852", labelBg: "#F2ECE0", labelInk: "#102B24", vig: "rgba(16,43,36,0.12)"
     };
   }
   return {
-    ocean1: "#151B25", ocean2: "#07090D", rim: "rgba(242,165,26,0.32)",
-    grat: "rgba(240,238,233,0.055)", land: "#1C222D", stroke: "rgba(240,238,233,0.16)",
-    selFill: "#F5AA1E", selStroke: "#FFF8E8", hovStroke: "#F0EEE9",
-    amber: ["#342814","#624514","#966614","#CA8615","#F5AA1E"],
-    green: ["#112B22","#164836","#176E4E","#169263","#22C185"],
-    dot: "#F5AA1E", dotGreen: "#22C185", labelBg: "rgba(10,12,16,0.90)", labelInk: "#F0EEE9"
+    ocean1: "#111215", ocean2: "#050506",
+    grat: "rgba(242,240,234,0.055)", land: "#17181C", stroke: "rgba(242,240,234,0.15)",
+    selFill: "#F2A51A", selStroke: "#F2F0EA", hovStroke: "#F2F0EA",
+    amber: ["#2E2312","#5B4013","#8F6014","#C48115","#F2A51A"],
+    green: ["#0F261E","#144231","#16684A","#168D60","#1FB87E"],
+    dot: "#F2A51A", dotGreen: "#1FB87E", labelBg: "#050506", labelInk: "#F2F0EA", vig: "rgba(5,5,6,0.72)"
   };
 }
 
@@ -1040,23 +1161,20 @@ const sceneEl = document.getElementById("scene");
 
 function resizeCanvas() {
   const rect = sceneEl.getBoundingClientRect();
-  W = Math.max(300, rect.width);
-  H = Math.max(460, rect.height);
+  W = Math.max(300, rect.width); H = Math.max(460, rect.height);
   DPR = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(W * DPR);
-  canvas.height = Math.round(H * DPR);
-
-  if (W <= 600) {
-    R = W * 0.78; CX = W * 0.50; CY = H * 0.52;
-    GOAL_X = W * 0.50; GOAL_Y = H * 0.28;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  if (W <= 620) {
+    R = W * 0.78; CX = W * 0.50; CY = H * 0.44;
+    GOAL_X = W * 0.50; GOAL_Y = H * 0.25;
   } else {
-    const panelW = W <= 820 ? 286 : 340;
-    const freeW = Math.max(280, W - panelW);
-    R = Math.max(H * 0.70, freeW * 0.82);
-    CX = freeW * 0.34;
-    CY = H * 0.80;
+    const railW = W <= 860 ? 292 : 340;
+    const freeW = Math.max(280, W - railW);
+    R = Math.max(H * 0.72, freeW * 0.76);
+    CX = freeW * 0.36;
+    CY = H * 0.84;
     GOAL_X = freeW * 0.52;
-    GOAL_Y = Math.max(195, H * 0.45);
+    GOAL_Y = Math.max(210, H * 0.52);
   }
   if (S.selCountry && CENTER_LL[S.selCountry]) {
     const [lon, lat] = CENTER_LL[S.selCountry];
@@ -1077,9 +1195,7 @@ function screenToLL(mx, my) {
   const cosLon = Math.cos(S.rotLon * DEG), sinLon = Math.sin(S.rotLon * DEG);
   const y1 = ny * cosLat + nz * sinLat;
   const z1 = -ny * sinLat + nz * cosLat;
-  const x0 = nx * cosLon + z1 * sinLon;
-  const z0 = -nx * sinLon + z1 * cosLon;
-  return [Math.atan2(x0, z0) / DEG, Math.asin(Math.max(-1, Math.min(1, y1))) / DEG];
+  return [Math.atan2(nx * cosLon + z1 * sinLon, -nx * sinLon + z1 * cosLon) / DEG, Math.asin(Math.max(-1, Math.min(1, y1))) / DEG];
 }
 
 function pointInRingLL(lon, lat, ringLL) {
@@ -1097,18 +1213,14 @@ function pickCountryAt(mx, my) {
   const cosLat = Math.cos(S.rotLat * DEG), sinLat = Math.sin(S.rotLat * DEG);
   for (const m of MICRO_3D) {
     const rp = rotatePt(m.c3, cosLon, sinLon, cosLat, sinLat);
-    if (rp[2] > 0.1) {
-      if (Math.hypot(mx - (CX + rp[0] * R), my - (CY - rp[1] * R)) <= 13) return m.k;
-    }
+    if (rp[2] > 0.1 && Math.hypot(mx - (CX + rp[0] * R), my - (CY - rp[1] * R)) <= 13) return m.k;
   }
   const ll = screenToLL(mx, my);
   if (!ll) return null;
   for (let i = 0; i < GLOBE_FEATURES.length; i++) {
     const f = GLOBE_FEATURES[i];
     if (!f.k) continue;
-    for (const ring of f.r) {
-      if (pointInRingLL(ll[0], ll[1], ring)) return f.k;
-    }
+    for (const ring of f.r) { if (pointInRingLL(ll[0], ll[1], ring)) return f.k; }
   }
   return null;
 }
@@ -1121,7 +1233,7 @@ function drawGlobe(now) {
   if (S.animatingToTarget) {
     const dLon = angleDiff(S.targetLon, S.rotLon);
     const dLat = S.targetLat - S.rotLat;
-    const ease = 1 - Math.exp(-5.8 * dt);
+    const ease = 1 - Math.exp(-5.4 * dt);
     S.rotLon += dLon * ease; S.rotLat += dLat * ease;
     if (Math.abs(dLon) < 0.08 && Math.abs(dLat) < 0.08) {
       S.rotLon = S.targetLon; S.rotLat = S.targetLat; S.animatingToTarget = false;
@@ -1133,7 +1245,7 @@ function drawGlobe(now) {
       const damp = Math.pow(0.92, dt * 60);
       S.velLon *= damp; S.velLat *= damp;
     } else if (S.autoSpin) {
-      S.rotLon += 7.0 * dt;
+      S.rotLon += 6.5 * dt;
     }
   }
   S.rotLon = ((S.rotLon + 540) % 360) - 180;
@@ -1143,8 +1255,8 @@ function drawGlobe(now) {
   ctx.scale(DPR, DPR);
   ctx.clearRect(0, 0, W, H);
 
-  // Clean seamless ocean sphere (no yellow halo or bright rim)
-  const ocean = ctx.createRadialGradient(CX - R * 0.28, CY - R * 0.36, R * 0.08, CX, CY, R);
+  // Seamless ocean sphere (ZERO yellow halo, ZERO outer stroke)
+  const ocean = ctx.createRadialGradient(CX - R * 0.25, CY - R * 0.35, R * 0.08, CX, CY, R);
   ocean.addColorStop(0, pal.ocean1); ocean.addColorStop(1, pal.ocean2);
   ctx.fillStyle = ocean;
   ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
@@ -1155,7 +1267,8 @@ function drawGlobe(now) {
   const cosLon = Math.cos(S.rotLon * DEG), sinLon = Math.sin(S.rotLon * DEG);
   const cosLat = Math.cos(S.rotLat * DEG), sinLat = Math.sin(S.rotLat * DEG);
 
-  ctx.strokeStyle = pal.grat; ctx.lineWidth = 0.85;
+  // Crisp 3D technical graticule
+  ctx.strokeStyle = pal.grat; ctx.lineWidth = 0.75;
   ctx.beginPath();
   for (const line of GRAT_LINES) {
     let penDown = false;
@@ -1179,19 +1292,16 @@ function drawGlobe(now) {
     }
     if (!drawn) continue;
     const isHov = f.k && f.k === S.hoverCountry;
-    ctx.globalAlpha = (S.selCountry && !isHov) ? 0.50 : 1.0;
+    ctx.globalAlpha = (S.selCountry && !isHov) ? 0.44 : 1.0;
     ctx.fillStyle = fillForCountry(f.k, pal);
     ctx.fill();
-    ctx.lineWidth = isHov ? 1.45 : 0.65;
+    ctx.lineWidth = isHov ? 1.3 : 0.6;
     ctx.strokeStyle = isHov ? pal.hovStroke : pal.stroke;
     ctx.stroke();
   }
   ctx.globalAlpha = 1.0;
 
   if (selectedFeat) {
-    ctx.save();
-    ctx.shadowColor = S.metric === "noli" ? pal.dotGreen : pal.dot;
-    ctx.shadowBlur = 22;
     ctx.beginPath();
     let drawn = false;
     for (const ring of selectedFeat.rings) {
@@ -1200,15 +1310,14 @@ function drawGlobe(now) {
     if (drawn) {
       ctx.fillStyle = fillForCountry(selectedFeat.k, pal);
       ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.5;
       ctx.strokeStyle = pal.selStroke;
       ctx.stroke();
     }
-    ctx.restore();
   }
 
-  const pulsePhase = (now % 2200) / 2200;
+  // Sharp technical square nodes + Shift5 crosshair target reticle on selected country
+  const pulsePhase = (now % 2400) / 2400;
   const topKeys = Object.entries(CUR_BY_C)
     .sort((a,b) => (S.metric==="gm" ? b[1].gm - a[1].gm : b[1].tot - a[1].tot))
     .slice(0, 14).map(([k]) => k);
@@ -1227,52 +1336,66 @@ function drawGlobe(now) {
     const sx = CX + rp[0] * R, sy = CY - rp[1] * R;
     const st = CUR_BY_C[k] || { tot:0, gm:0 };
     const isSel = k === S.selCountry;
-    const v = S.metric === "gm" ? st.gm : st.tot;
-    const rad = isSel ? 5.6 : Math.max(2.4, Math.min(5.4, 2.1 + Math.sqrt(v / MAX_VAL) * 3.6));
-    const visAlpha = Math.min(1, rp[2] * 2.4) * (S.selCountry && !isSel ? 0.42 : 1);
+    const visAlpha = Math.min(1, rp[2] * 2.4) * (S.selCountry && !isSel ? 0.35 : 1);
 
     ctx.save();
     ctx.globalAlpha = visAlpha;
     if (isSel) {
-      for (let w = 0; w < 2; w++) {
-        const p = (pulsePhase + w * 0.5) % 1;
-        ctx.beginPath(); ctx.arc(sx, sy, rad + p * 32, 0, Math.PI * 2);
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = (1 - p) * 0.72 * Math.min(1, rp[2] * 2.4);
-        ctx.lineWidth = 1.6; ctx.stroke();
-      }
+      // Shift5-style expanding technical corner bracket reticle!
+      const b = 12 + Math.sin(pulsePhase * Math.PI * 2) * 2.5;
+      const arm = 5;
+      ctx.strokeStyle = pal.selStroke;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      // TL
+      ctx.moveTo(sx - b, sy - b + arm); ctx.lineTo(sx - b, sy - b); ctx.lineTo(sx - b + arm, sy - b);
+      // TR
+      ctx.moveTo(sx + b - arm, sy - b); ctx.lineTo(sx + b, sy - b); ctx.lineTo(sx + b, sy - b + arm);
+      // BR
+      ctx.moveTo(sx + b, sy + b - arm); ctx.lineTo(sx + b, sy + b); ctx.lineTo(sx + b - arm, sy + b);
+      // BL
+      ctx.moveTo(sx - b + arm, sy + b); ctx.lineTo(sx - b, sy + b); ctx.lineTo(sx - b, sy + b - arm);
+      ctx.stroke();
+
+      ctx.fillStyle = pal.selStroke;
+      ctx.fillRect(sx - 2.5, sy - 2.5, 5, 5);
       selScreen = [sx, sy, st];
+    } else {
+      ctx.fillStyle = accent;
+      ctx.fillRect(sx - 2, sy - 2, 4, 4);
     }
-    ctx.globalAlpha = visAlpha;
-    ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? "#FFFFFF" : accent; ctx.fill();
-    ctx.lineWidth = 1.5; ctx.strokeStyle = isSel ? accent : pal.ocean2; ctx.stroke();
     ctx.restore();
   }
 
+  // Seamless limb fade into page canvas
   const vig = ctx.createRadialGradient(CX - R*0.22, CY - R*0.28, R*0.52, CX, CY, R);
   vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(1, S.theme === "paper" ? "rgba(16,56,47,0.14)" : "rgba(7,8,10,0.68)");
+  vig.addColorStop(1, pal.vig);
   ctx.fillStyle = vig;
   ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
+  // Technical architectural callout tag (0px radius, 1px hairline border)
   if (selScreen) {
     const [sx, sy, st] = selScreen;
-    const tagTxt = `${cLabel(S.selCountry).toUpperCase()} · ${fmtN(st.tot)}`;
-    ctx.font = "600 11px 'IBM Plex Mono', monospace";
+    const tagTxt = `${cLabel(S.selCountry).toUpperCase()} // ${fmtN(st.tot)}`;
+    ctx.font = "500 10.5px 'IBM Plex Mono', monospace";
     const tw = ctx.measureText(tagTxt).width;
     const pw = tw + 18, ph = 24;
-    const rightLimit = W <= 600 ? (W - 14) : (W - (W <= 820 ? 302 : 356));
-    let tx = sx + 16, ty = sy - 34;
-    if (tx + pw > rightLimit) tx = sx - pw - 16;
-    if (tx < 14) tx = 14;
-    if (ty < 96) ty = sy + 18;
+    const rightLimit = W <= 620 ? (W - 14) : (W - (W <= 860 ? 308 : 356));
+    let tx = sx + 22, ty = sy - 34;
+    if (tx + pw > rightLimit) tx = sx - pw - 22;
+    if (tx < 16) tx = 16;
+    if (ty < 100) ty = sy + 20;
 
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx < sx ? tx + pw : tx, ty + ph / 2);
-    ctx.strokeStyle = accent; ctx.lineWidth = 1.25; ctx.stroke();
-    ctx.fillStyle = pal.labelBg; ctx.strokeStyle = accent; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.roundRect(tx, ty, pw, ph, 6); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(tx < sx ? tx + pw : tx, ty + ph / 2);
+    ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.stroke();
+
+    ctx.fillStyle = pal.labelBg; ctx.strokeStyle = accent; ctx.lineWidth = 1;
+    ctx.fillRect(tx, ty, pw, ph);
+    ctx.strokeRect(tx, ty, pw, ph);
     ctx.fillStyle = pal.labelInk; ctx.textBaseline = "middle";
     ctx.fillText(tagTxt, tx + 9, ty + ph / 2 + 0.5);
   }
@@ -1308,7 +1431,7 @@ canvas.addEventListener("pointermove", e => {
   canvas.style.cursor = hit ? "pointer" : "grab";
   if (hit) {
     const st = CUR_BY_C[hit] || { tot:0, gm:0 };
-    gTip.innerHTML = `<b>${cLabel(hit)}</b> · <span style="color:var(--qs-amber)">${fmtN(st.tot)}</span> (GM: ${st.gm})`;
+    gTip.innerHTML = `${cLabel(hit)} <span style="color:var(--accent)">// ${fmtN(st.tot)}</span> · GM ${st.gm}`;
     gTip.style.left = (e.clientX + 14) + "px"; gTip.style.top = (e.clientY - 12) + "px";
     gTip.classList.add("show");
   } else gTip.classList.remove("show");
@@ -1324,8 +1447,7 @@ canvas.addEventListener("pointerup", e => {
 canvas.addEventListener("pointerleave", () => { S.hoverCountry = null; gTip.classList.remove("show"); });
 
 function populateCompareSelects() {
-  const list = Object.entries(FULL_STATS)
-    .filter(([, st]) => st.tot >= 10)
+  const list = Object.entries(FULL_STATS).filter(([, st]) => st.tot >= 10)
     .sort((a, b) => b[1].tot - a[1].tot).map(([c]) => c);
   const opts = ["CIS_CLUSTER", ...list].map(c => `<option value="${c}">${cLabel(c)}</option>`).join("");
   const sa = document.getElementById("sel-a"), sb = document.getElementById("sel-b");
@@ -1335,36 +1457,34 @@ function populateCompareSelects() {
 
 function drawActivityChart(sliceA, sliceB) {
   const svg = document.getElementById("act-svg");
-  const Wc = 380, Hc = 176, pL = 38, pR = 18, pT = 16, pB = 26;
-  const lbls = S.lang === "ru" ? ["≤7д","≤30д","≤90д","≤180д","≤1г"] : ["≤7d","≤30d","≤90d","≤180d","≤1y"];
+  const Wc = 380, Hc = 180, pL = 36, pR = 16, pT = 16, pB = 26;
+  const lbls = S.lang === "ru" ? ["≤7Д","≤30Д","≤90Д","≤180Д","≤1Г"] : ["≤7D","≤30D","≤90D","≤180D","≤1Y"];
   const rate = (arr, d) => arr.length ? (arr.filter(r => r[2] >= 0 && r[2] <= d).length * 100 / arr.length) : 0;
-  const valsA = HORIZONS.map(d => rate(sliceA, d));
-  const valsB = HORIZONS.map(d => rate(sliceB, d));
-  const xOf = i => pL + (i / 4) * (Wc - pL - pR);
-  const yOf = v => pT + (1 - v / 100) * (Hc - pT - pB);
+  const valsA = HORIZONS.map(d => rate(sliceA, d)), valsB = HORIZONS.map(d => rate(sliceB, d));
+  const xOf = i => pL + (i / 4) * (Wc - pL - pR), yOf = v => pT + (1 - v / 100) * (Hc - pT - pB);
 
   let out = "";
   [0, 25, 50, 75, 100].forEach(gv => {
     const y = yOf(gv).toFixed(1);
-    out += `<line x1="${pL}" y1="${y}" x2="${Wc-pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.08"/>`;
+    out += `<line x1="${pL}" y1="${y}" x2="${Wc-pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1"/>`;
     out += `<text x="${pL-7}" y="${(Number(y)+3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.5">${gv}%</text>`;
   });
   lbls.forEach((l, i) => {
-    out += `<text x="${xOf(i).toFixed(1)}" y="${Hc-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="currentColor" fill-opacity="0.55">${l}</text>`;
+    out += `<text x="${xOf(i).toFixed(1)}" y="${Hc-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="currentColor" fill-opacity="0.55">${l}</text>`;
   });
 
   const pathA = valsA.map((v,i) => `${i===0?'M':'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
   const pathB = valsB.map((v,i) => `${i===0?'M':'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
-  out += `<path d="${pathA} L ${xOf(4).toFixed(1)} ${yOf(0).toFixed(1)} L ${pL} ${yOf(0).toFixed(1)} Z" fill="var(--qs-amber)" fill-opacity="0.1"/>`;
-  out += `<path d="${pathB}" fill="none" stroke="var(--qs-blue)" stroke-width="2" stroke-dasharray="5 3.5"/>`;
-  out += `<path d="${pathA}" fill="none" stroke="var(--qs-amber)" stroke-width="2.6" class="line-draw"/>`;
+  out += `<path d="${pathA} L ${xOf(4).toFixed(1)} ${yOf(0).toFixed(1)} L ${pL} ${yOf(0).toFixed(1)} Z" fill="var(--accent)" fill-opacity="0.08"/>`;
+  out += `<path d="${pathB}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+  out += `<path d="${pathA}" fill="none" stroke="var(--accent)" stroke-width="2.2" class="line-draw"/>`;
   valsB.forEach((v, i) => {
     const x = xOf(i).toFixed(1), y = yOf(v).toFixed(1);
-    out += `<rect x="${(Number(x)-3.2).toFixed(1)}" y="${(Number(y)-3.2).toFixed(1)}" width="6.4" height="6.4" transform="rotate(45 ${x} ${y})" fill="var(--qs-blue)" stroke="var(--qs-surface)" stroke-width="1"/>`;
+    out += `<rect x="${(Number(x)-2.8).toFixed(1)}" y="${(Number(y)-2.8).toFixed(1)}" width="5.6" height="5.6" fill="var(--blue)"/>`;
   });
   valsA.forEach((v, i) => {
     const x = xOf(i).toFixed(1), y = yOf(v).toFixed(1);
-    out += `<circle cx="${x}" cy="${y}" r="4" fill="var(--qs-amber)" stroke="var(--qs-surface)" stroke-width="1.3"/>`;
+    out += `<rect x="${(Number(x)-3.2).toFixed(1)}" y="${(Number(y)-3.2).toFixed(1)}" width="6.4" height="6.4" fill="var(--accent)"/>`;
   });
   svg.innerHTML = out;
 }
@@ -1373,103 +1493,104 @@ function updateUI() {
   const ru = S.lang === "ru";
   computeFiltered();
 
-  // Sync active buttons & slider fills
   document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("on", x.dataset.lang === S.lang));
-  document.querySelectorAll(".p-chip").forEach(x => x.classList.toggle("on", x.dataset.preset === S.preset));
-  document.querySelectorAll(".seg-b").forEach(x => x.classList.toggle("on", x.dataset.metric === S.metric));
+  document.querySelectorAll(".sc-btn").forEach(x => x.classList.toggle("on", x.dataset.preset === S.preset));
+  document.querySelectorAll("[data-metric]").forEach(x => x.classList.toggle("on", x.dataset.metric === S.metric));
   document.querySelectorAll(".sp-btn").forEach(x => x.classList.toggle("on", x.dataset.sort === S.sort));
-  document.querySelectorAll("#tier-pills .pbtn").forEach(x => x.classList.toggle("on", x.dataset.tier === S.tier));
-  document.querySelectorAll("#li-pills .pbtn").forEach(x => x.classList.toggle("on", x.dataset.li === S.liMode));
+  document.querySelectorAll("#tier-pills .sf-btn").forEach(x => x.classList.toggle("on", x.dataset.tier === S.tier));
+  document.querySelectorAll("#li-pills .sf-btn").forEach(x => x.classList.toggle("on", x.dataset.li === S.liMode));
   document.getElementById("btn-spin").classList.toggle("on", S.autoSpin);
+  document.getElementById("btn-spin").textContent = S.autoSpin ? "[ SPIN: ON ]" : "[ SPIN: OFF ]";
 
   const slD = document.getElementById("sl-days"), slG = document.getElementById("sl-gold");
   slD.value = S.dayIdx; slG.value = S.minGold;
   const dPct = (S.dayIdx / 5) * 100, gPct = (S.minGold / 10) * 100;
-  slD.style.background = `linear-gradient(90deg, var(--qs-amber) 0%, var(--qs-amber) ${dPct}%, var(--qs-surface-3) ${dPct}%)`;
-  slG.style.background = `linear-gradient(90deg, var(--qs-amber) 0%, var(--qs-amber) ${gPct}%, var(--qs-surface-3) ${gPct}%)`;
+  slD.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${dPct}%, var(--line-strong) ${dPct}%)`;
+  slG.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${gPct}%, var(--line-strong) ${gPct}%)`;
 
-  // Localization
-  document.getElementById("t-sub").textContent = ru
-    ? "2 804 Kaggle Masters и Grandmasters · 30.09.2026"
-    : "2,804 Kaggle Masters & Grandmasters · Sep 30, 2026";
-  document.getElementById("pr-act90").textContent = ru ? "Активны ≤90д (1 314)" : "Active ≤90d (1,314)";
-  document.getElementById("pr-601").textContent = ru ? "≤90д + LinkedIn (601)" : "≤90d + LinkedIn (601)";
-  document.getElementById("pr-off").textContent = ru ? "Без LinkedIn (713)" : "Off-Radar (713)";
-  document.getElementById("pr-gm").textContent = "Grandmasters (408)";
-  document.getElementById("pr-all").textContent = ru ? "Все (2 804)" : "All (2,804)";
+  document.getElementById("t-sub").textContent = ru ? "СРЕЗ KAGGLE · 2 804" : "KAGGLE CENSUS · 2,804";
+  document.getElementById("t-kicker").textContent = ru ? "30.09.2026 · ГЛОБАЛЬНЫЙ СРЕЗ" : "09.30.2026 · GLOBAL SNAPSHOT";
+  document.getElementById("t-h1").innerHTML = ru
+    ? "Где на самом деле находятся <em>2 804</em> Kaggle Masters"
+    : "Where the <em>2,804</em> Kaggle Masters actually are";
+
+  document.getElementById("pr-act90").textContent = ru ? "Активны ≤90д" : "Active ≤90d";
+  document.getElementById("pr-601").textContent = ru ? "≤90д + LinkedIn" : "≤90d + LinkedIn";
+  document.getElementById("pr-off").textContent = ru ? "Без LinkedIn" : "Off-Radar";
+  document.getElementById("pr-gm").textContent = "Grandmasters";
+  document.getElementById("pr-all").textContent = ru ? "Вся база" : "Full Pool";
   document.getElementById("mm-pool").textContent = ru ? "Пул" : "Pool";
-  document.getElementById("dl-tot").textContent = ru ? "в фильтре" : "in filter";
-  document.getElementById("dl-act").textContent = ru ? "активны ≤90д" : "active ≤90d";
-  document.getElementById("dl-noli").textContent = ru ? "без LinkedIn" : "no LinkedIn";
-  document.getElementById("c-search").placeholder = ru ? "Поиск страны..." : "Search country...";
+  document.getElementById("dl-act").textContent = ru ? "Активны ≤90д" : "Active ≤90d";
+  document.getElementById("dl-noli").textContent = ru ? "Без LinkedIn" : "Off-Radar";
+  document.getElementById("c-search").placeholder = ru ? "ПОИСК СТРАНЫ..." : "FILTER TERRITORY...";
   document.getElementById("so-tot").textContent = ru ? "Пул" : "Pool";
 
-  document.getElementById("t-wtab1").textContent = ru ? "Фильтры и воронка (2 804 → 601)" : "Filters & Sourcing Funnel (2,804 → 601)";
-  document.getElementById("t-wtab2").textContent = ru ? "Сравнить 2 страны (и СНГ)" : "Compare 2 Countries (& CIS)";
+  document.getElementById("t-wtab1").textContent = ru ? "01 // Фильтры и воронка" : "01 // Filters & Funnel";
+  document.getElementById("t-wtab2").textContent = ru ? "02 // Сравнить 2 страны" : "02 // Compare 2 Countries";
   document.getElementById("t-tier").textContent = ru ? "Титул" : "Tier";
   document.getElementById("tb-all").textContent = ru ? "Все" : "All";
-  document.getElementById("t-days").textContent = ru ? "Активность" : "Activity";
+  document.getElementById("t-days").textContent = ru ? "Окно активности" : "Activity Window";
   document.getElementById("day-ticks").innerHTML = ru
     ? "<span>7д</span><span>30д</span><span>90д</span><span>180д</span><span>1г</span><span>Все</span>"
     : "<span>7d</span><span>30d</span><span>90d</span><span>180d</span><span>1y</span><span>All</span>";
-  document.getElementById("t-gold").textContent = ru ? "Золото" : "Gold";
+  document.getElementById("t-gold").textContent = ru ? "Мин. золота" : "Min Gold Medals";
   document.getElementById("lb-all").textContent = ru ? "Все" : "All";
   document.getElementById("lb-yes").textContent = ru ? "Есть" : "Listed";
-  document.getElementById("lb-no").textContent = ru ? "Нет" : "None";
-  document.getElementById("fkl-pool").textContent = ru ? "в выборке" : "matching";
-  document.getElementById("fkl-noli").textContent = ru ? "без LinkedIn" : "no LinkedIn";
-  document.getElementById("fkl-gold").textContent = ru ? "золотых медалей" : "gold medals";
-  document.getElementById("th-m").textContent = ru ? "Показатель (30.09.2026)" : "Metric (Sep 30, 2026)";
-  document.getElementById("t-act-title").textContent = ru ? "Кривая активности по горизонтам" : "Active Share by Time Horizon";
+  document.getElementById("lb-no").textContent = ru ? "Нет" : "Off-Radar";
+  document.getElementById("fkl-pool").textContent = ru ? "В выборке" : "Matching";
+  document.getElementById("fkl-noli").textContent = ru ? "Без LinkedIn" : "Off-Radar";
+  document.getElementById("fkl-gold").textContent = ru ? "Золота" : "Gold Medals";
+  document.getElementById("th-m").textContent = ru ? "Показатель · 30.09.2026" : "Metric · 09.30.2026";
+  document.getElementById("t-act-title").textContent = ru ? "Кривая активности по горизонтам" : "Activity Curve by Horizon";
   document.getElementById("t-act-sub").textContent = ru ? "Доля профилей страны, активных на Kaggle за N дней" : "Share of profiles active on Kaggle within the last N days";
   document.getElementById("t-foot").textContent = ru
-    ? "Источник: обезличенный срез Kaggle Competition Masters & Grandmasters (N = 2 804, 30.09.2026). Без персональных данных."
-    : "Source: anonymized Kaggle Competition Masters & Grandmasters snapshot (N = 2,804, Sep 30, 2026). Zero personal data.";
+    ? "ОБЕЗЛИЧЕННЫЙ СРЕЗ KAGGLE COMPETITION MASTERS & GRANDMASTERS · 30.09.2026 · БЕЗ ПЕРСОНАЛЬНЫХ ДАННЫХ"
+    : "ANONYMIZED KAGGLE COMPETITION MASTERS & GRANDMASTERS SNAPSHOT · 09.30.2026 · ZERO PII";
 
   const maxD = DAY_BUCKETS[S.dayIdx];
   const dayTxt = maxD >= 999999 ? (ru ? "За всё время" : "All time") : (ru ? `≤ ${maxD}д` : `≤ ${maxD}d`);
   document.getElementById("v-days").textContent = dayTxt;
   document.getElementById("v-gold").textContent = S.minGold === 0 ? "0+" : `${S.minGold}+`;
 
-  // 1. Hero Dossier Card
+  // 1. Dossier with Shift5 scramble decode
   const resetBtn = document.getElementById("dos-reset");
   if (S.selCountry) {
     const cur = CUR_BY_C[S.selCountry] || { tot:0, gm:0, noli:0, gold:0 };
     const full = FULL_STATS[S.selCountry] || { tot:0, gm:0, act90:0, noli:0, gold:0, h:[0,0,0,0,0] };
-    document.getElementById("dos-kicker").textContent = ru ? "ФОКУС НА СТРАНЕ" : "COUNTRY FOCUS";
+    document.getElementById("dos-kicker").textContent = ru ? "// ФОКУС НА СТРАНЕ" : "// TERRITORY FOCUS";
     document.getElementById("dos-name").textContent = cLabel(S.selCountry);
     resetBtn.style.display = "inline-block";
-    resetBtn.textContent = ru ? "× Все" : "× Global";
-    document.getElementById("d-tot").textContent = fmtN(cur.tot);
-    document.getElementById("d-gm").textContent = `${cur.gm} / ${full.gm}`;
-    document.getElementById("d-act").textContent = pct(full.act90, full.tot);
-    document.getElementById("d-noli").textContent = cur.tot ? pct(cur.noli, cur.tot) : pct(full.noli, full.tot);
-    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7д→1г · Золото: " : "7d→1y · Gold: ") + `<b style="color:var(--qs-ink)">${fmtN(cur.gold)}</b>`;
+    resetBtn.textContent = ru ? "[ × ВЕСЬ МИР ]" : "[ × GLOBAL ]";
+    scrambleText(document.getElementById("d-tot"), fmtN(cur.tot), true);
+    scrambleText(document.getElementById("d-gm"), `${cur.gm}/${full.gm}`, true);
+    scrambleText(document.getElementById("d-act"), pct(full.act90, full.tot), true);
+    scrambleText(document.getElementById("d-noli"), cur.tot ? pct(cur.noli, cur.tot) : pct(full.noli, full.tot), true);
+    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7Д→1Г · ЗОЛОТО: " : "7D→1Y · GOLD: ") + `<b style="color:var(--ink)">${fmtN(cur.gold)}</b>`;
     document.getElementById("d-spark").innerHTML = full.h.map(v => {
-      const p = full.tot ? Math.max(14, Math.round(v * 100 / full.tot)) : 14;
-      return `<div class="sb-col" style="height:${Math.round(p * 0.20)}px"></div>`;
+      const p = full.tot ? Math.max(16, Math.round(v * 100 / full.tot)) : 16;
+      return `<div class="sb-col" style="height:${Math.round(p * 0.18)}px"></div>`;
     }).join("");
   } else {
     const gmAll = CUR_POOL_GLOBAL.filter(r => r[0]===1).length;
     const noliAll = CUR_POOL_GLOBAL.filter(r => r[6]===0).length;
     const goldAll = CUR_POOL_GLOBAL.reduce((a,r) => a + r[3], 0);
     const act90All = DATA.filter(r => r[2]>=0 && r[2]<=90).length;
-    document.getElementById("dos-kicker").textContent = ru ? "ГЛОБАЛЬНЫЙ ОБЗОР" : "GLOBAL OVERVIEW";
+    document.getElementById("dos-kicker").textContent = ru ? "// ГЛОБАЛЬНЫЙ ИНДЕКС" : "// GLOBAL INDEX";
     document.getElementById("dos-name").textContent = ru ? "Весь мир" : "Global Pool";
     resetBtn.style.display = "none";
-    document.getElementById("d-tot").textContent = fmtN(CUR_POOL_GLOBAL.length);
-    document.getElementById("d-gm").textContent = fmtN(gmAll);
-    document.getElementById("d-act").textContent = pct(act90All, DATA.length);
-    document.getElementById("d-noli").textContent = pct(noliAll, CUR_POOL_GLOBAL.length);
-    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7д→1г · Золото: " : "7d→1y · Gold: ") + `<b style="color:var(--qs-ink)">${fmtN(goldAll)}</b>`;
+    scrambleText(document.getElementById("d-tot"), fmtN(CUR_POOL_GLOBAL.length), true);
+    scrambleText(document.getElementById("d-gm"), fmtN(gmAll), true);
+    scrambleText(document.getElementById("d-act"), pct(act90All, DATA.length), true);
+    scrambleText(document.getElementById("d-noli"), pct(noliAll, CUR_POOL_GLOBAL.length), true);
+    document.getElementById("d-spark-lbl").innerHTML = (ru ? "7Д→1Г · ЗОЛОТО: " : "7D→1Y · GOLD: ") + `<b style="color:var(--ink)">${fmtN(goldAll)}</b>`;
     document.getElementById("d-spark").innerHTML = HORIZONS.map(d => {
       const cnt = DATA.filter(r => r[2]>=0 && r[2]<=d).length;
-      const p = Math.max(14, Math.round(cnt * 100 / DATA.length));
-      return `<div class="sb-col" style="height:${Math.round(p * 0.20)}px"></div>`;
+      const p = Math.max(16, Math.round(cnt * 100 / DATA.length));
+      return `<div class="sb-col" style="height:${Math.round(p * 0.18)}px"></div>`;
     }).join("");
   }
 
-  // 2. Hero Country Selector List
+  // 2. Indexed Territory List
   const q = S.search.trim().toLowerCase();
   const rows = Object.entries(CUR_BY_C)
     .filter(([k]) => CENTER_LL[k])
@@ -1483,20 +1604,20 @@ function updateUI() {
       }
       return b[1].tot - a[1].tot;
     });
-  document.getElementById("t-ccount").textContent = ru ? `${rows.length} стран` : `${rows.length} countries`;
+  document.getElementById("t-ccount").textContent = ru ? `${rows.length} СТРАН` : `${rows.length} TERRITORIES`;
   const maxTot = rows.length ? Math.max(...rows.map(x => x[1].tot)) : 1;
   const listEl = document.getElementById("c-list");
   listEl.innerHTML = rows.map(([k, st], idx) => `
     <button class="c-item ${S.selCountry===k?'sel':''}" data-k="${k}" role="option" aria-selected="${S.selCountry===k}">
-      <span class="ci-rank mono">${idx + 1}</span>
-      <span class="ci-main">
+      <span class="ci-idx mono">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="ci-mid">
         <span class="ci-name">${cLabel(k)}</span>
-        <span class="ci-bar">
+        <span class="ci-rule">
           <span class="ci-gm" style="width:${(st.gm*100/maxTot).toFixed(1)}%"></span>
           <span class="ci-m" style="width:${(st.m*100/maxTot).toFixed(1)}%"></span>
         </span>
       </span>
-      <span class="ci-num mono">${st.tot}<span class="ci-sub">GM ${st.gm} · ${pct(st.noli, st.tot)}</span></span>
+      <span class="ci-right mono"><span class="ci-tot">${st.tot}</span><span class="ci-meta">GM ${st.gm} · ${pct(st.noli, st.tot)}</span></span>
     </button>
   `).join("");
   listEl.querySelectorAll(".c-item").forEach(btn => {
@@ -1505,7 +1626,7 @@ function updateUI() {
     btn.addEventListener("mouseleave", () => { S.hoverCountry = null; });
   });
 
-  // 3. Lower Workbench Tab 1: Sourcing Funnel (reflects selected country OR global!)
+  // 3. Lower Funnel
   const pool = filterPool(false);
   const baseTierPool = DATA.filter(r =>
     (S.tier === "all" || (S.tier === "gm" ? r[0]===1 : r[0]===0)) &&
@@ -1523,33 +1644,32 @@ function updateUI() {
     ? `<em>${fmtN(pool.length)} из ${fmtN(baseTierPool.length)}</em> (${pct(pool.length, baseTierPool.length)}) — ${tierWord}, ${dayTxt.toLowerCase()}`
     : `<em>${fmtN(pool.length)} of ${fmtN(baseTierPool.length)}</em> (${pct(pool.length, baseTierPool.length)}) ${tierWord}, ${dayTxt.toLowerCase()}`;
   document.getElementById("ex-sub").textContent = ru
-    ? `Охват: ${scopeWord}. Среди них ${fmtN(gmInPool)} Grandmasters и ${fmtN(noLI)} (${pct(noLI, pool.length)}) без ссылки на LinkedIn.`
+    ? `Охват: ${scopeWord}. Включает ${fmtN(gmInPool)} Grandmasters; ${fmtN(noLI)} (${pct(noLI, pool.length)}) без ссылки на LinkedIn.`
     : `Scope: ${scopeWord}. Includes ${fmtN(gmInPool)} Grandmasters; ${fmtN(noLI)} (${pct(noLI, pool.length)}) have no LinkedIn link.`;
 
   const denom = Math.max(1, baseTierPool.length);
   const funnelRows = [
-    [ru ? "Стартовый пул" : "Starting pool", baseTierPool.length, ""],
-    [ru ? `Золото ≥ ${S.minGold}` : `Gold ≥ ${S.minGold}`, afterGold.length, ""],
-    [ru ? `Активны (${dayTxt})` : `Active (${dayTxt})`, afterAct.length, "hi"],
-    [ru ? "Видны в LinkedIn" : "LinkedIn listed", afterAct.filter(r => r[6] === 1).length, "ok"]
+    [ru ? "01 Стартовый пул" : "01 Starting pool", baseTierPool.length, ""],
+    [ru ? `02 Золото ≥ ${S.minGold}` : `02 Gold ≥ ${S.minGold}`, afterGold.length, ""],
+    [ru ? `03 Активны (${dayTxt})` : `03 Active (${dayTxt})`, afterAct.length, "hi"],
+    [ru ? "04 Есть в LinkedIn" : "04 LinkedIn listed", afterAct.filter(r => r[6] === 1).length, "ok"]
   ];
   document.getElementById("funnel").innerHTML = funnelRows.map(([lbl, n, cls]) => `
-    <div class="f-row">
+    <div class="f-row mono">
       <span class="f-lbl">${lbl}</span>
       <div class="f-track"><div class="f-bar ${cls}" style="width:${(n*100/denom).toFixed(1)}%"></div></div>
-      <span class="f-num mono">${fmtN(n)}</span>
+      <span class="f-num">${fmtN(n)}</span>
     </div>
   `).join("");
 
   document.getElementById("fk-pool").textContent = fmtN(pool.length);
   document.getElementById("fk-noli").textContent = pct(noLI, pool.length);
   document.getElementById("fk-gold").textContent = fmtN(sumGold);
-
   document.getElementById("unk-caveat").innerHTML = ru
-    ? `<b>Пропуски в географии:</b> в текущем глобальном фильтре у <b>${fmtN(UNK_COUNT)}</b> профилей (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) страна не указана (в полной базе — 473 / 16.9%). Поле Country в Kaggle заполняется вручную и не равно гражданству или праву на работу.`
-    : `<b>Geography caveat:</b> in the current global filter, <b>${fmtN(UNK_COUNT)}</b> profiles (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) leave Country blank (473 / 16.9% in the full dataset). Kaggle's Country field is self-reported and does not equal citizenship or work authorization.`;
+    ? `<b>МЕТОДОЛОГИЯ:</b> В текущем глобальном фильтре у <b>${fmtN(UNK_COUNT)}</b> профилей (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) страна не указана (473 / 16.9% в полной базе). Поле Country заполняется вручную и не равно гражданству или праву на работу.`
+    : `<b>METHODOLOGY:</b> In the current global filter, <b>${fmtN(UNK_COUNT)}</b> profiles (${pct(UNK_COUNT, CUR_POOL_GLOBAL.length)}) leave Country blank (473 / 16.9% across all 2,804). Kaggle's Country field is self-reported and does not equal citizenship or work authorization.`;
 
-  // 4. Lower Workbench Tab 2: Compare 2 Countries (& CIS)
+  // 4. Compare 2 Countries (& CIS)
   populateCompareSelects();
   const sA = countrySlice(S.cmpA), sB = countrySlice(S.cmpB);
   const gmA = sA.filter(r => r[0]===1).length, gmB = sB.filter(r => r[0]===1).length;
@@ -1570,31 +1690,30 @@ function updateUI() {
   document.getElementById("th-cb").textContent = cLabel(S.cmpB);
   document.getElementById("lg-ca").textContent = cLabel(S.cmpA);
   document.getElementById("lg-cb").textContent = cLabel(S.cmpB);
-  document.getElementById("fly-a").textContent = `↗ Globe: ${cLabel(S.cmpA)}`;
-  document.getElementById("fly-b").textContent = `↗ Globe: ${cLabel(S.cmpB)}`;
+  document.getElementById("fly-a").textContent = `↗ GLOBE: ${cLabel(S.cmpA)}`;
+  document.getElementById("fly-b").textContent = `↗ GLOBE: ${cLabel(S.cmpB)}`;
 
   document.getElementById("cmp-tbody").innerHTML = `
     <tr><td>${ru?"Всего профилей":"Total profiles"}</td><td class="b">${fmtN(sA.length)}</td><td class="b">${fmtN(sB.length)}</td></tr>
     <tr><td>Grandmasters</td><td class="b">${gmA} (${pct(gmA,sA.length)})</td><td class="b">${gmB} (${pct(gmB,sB.length)})</td></tr>
-    <tr><td>${ru?"Активны ≤ 90 дней":"Active ≤ 90 days"}</td><td class="b">${pct(act90A,sA.length)}</td><td class="b">${pct(act90B,sB.length)}</td></tr>
-    <tr><td>${ru?"Всего золотых медалей":"Total gold medals"}</td><td>${fmtN(goldA)}</td><td>${fmtN(goldB)}</td></tr>
-    <tr><td>${ru?"Нет ссылки LinkedIn":"No LinkedIn link"}</td><td>${pct(noliA,sA.length)}</td><td>${pct(noliB,sB.length)}</td></tr>
+    <tr><td>${ru?"Активны ≤ 90д":"Active ≤ 90d"}</td><td class="b">${pct(act90A,sA.length)}</td><td class="b">${pct(act90B,sB.length)}</td></tr>
+    <tr><td>${ru?"Золотые медали":"Gold medals"}</td><td>${fmtN(goldA)}</td><td>${fmtN(goldB)}</td></tr>
+    <tr><td>${ru?"Без LinkedIn":"Off-Radar (No LI)"}</td><td>${pct(noliA,sA.length)}</td><td>${pct(noliB,sB.length)}</td></tr>
   `;
   drawActivityChart(sA, sB);
   document.getElementById("cmp-caveat").textContent = ru
-    ? "Оговорка: поле Country в Kaggle заполняется вручную и не равно гражданству или праву на работу; 16.9% профилей не указали страну."
-    : "Note: Kaggle's Country field is self-reported and does not equal citizenship or work authorization; 16.9% leave it blank.";
+    ? "Оговорка: поле Country заполняется вручную и не равно гражданству или праву на работу; 16.9% профилей не указали страну."
+    : "Note: Country is self-reported and does not equal citizenship or work authorization; 16.9% leave it blank.";
 }
 
-// Event listeners
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; updateUI(); }));
 document.getElementById("theme-btn").addEventListener("click", () => {
   S.theme = S.theme === "dark" ? "paper" : "dark";
   document.documentElement.setAttribute("data-theme", S.theme);
-  document.getElementById("theme-btn").textContent = S.theme === "paper" ? "1E Dark" : "1D Paper";
+  document.getElementById("theme-btn").textContent = S.theme === "paper" ? "[ DARK ]" : "[ PAPER ]";
 });
-document.querySelectorAll(".p-chip").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
-document.querySelectorAll(".seg-b").forEach(b => b.addEventListener("click", () => { S.metric = b.dataset.metric; updateUI(); }));
+document.querySelectorAll(".sc-btn").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
+document.querySelectorAll("[data-metric]").forEach(b => b.addEventListener("click", () => { S.metric = b.dataset.metric; updateUI(); }));
 document.querySelectorAll(".sp-btn").forEach(b => b.addEventListener("click", () => { S.sort = b.dataset.sort; updateUI(); }));
 document.getElementById("btn-spin").addEventListener("click", () => {
   S.autoSpin = !S.autoSpin; if (S.autoSpin) S.animatingToTarget = false; updateUI();
@@ -1608,10 +1727,10 @@ document.querySelectorAll(".wb-tab").forEach(b => b.addEventListener("click", ()
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + S.wtab));
 }));
 
-document.querySelectorAll("#tier-pills .pbtn").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.preset = ""; updateUI(); }));
+document.querySelectorAll("#tier-pills .sf-btn").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.preset = ""; updateUI(); }));
 document.getElementById("sl-days").addEventListener("input", e => { S.dayIdx = Number(e.target.value); S.preset = ""; updateUI(); });
 document.getElementById("sl-gold").addEventListener("input", e => { S.minGold = Number(e.target.value); S.preset = ""; updateUI(); });
-document.querySelectorAll("#li-pills .pbtn").forEach(b => b.addEventListener("click", () => { S.liMode = b.dataset.li; S.preset = ""; updateUI(); }));
+document.querySelectorAll("#li-pills .sf-btn").forEach(b => b.addEventListener("click", () => { S.liMode = b.dataset.li; S.preset = ""; updateUI(); }));
 
 document.getElementById("sel-a").addEventListener("change", e => { S.cmpA = e.target.value; updateUI(); });
 document.getElementById("sel-b").addEventListener("change", e => { S.cmpB = e.target.value; updateUI(); });
